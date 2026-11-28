@@ -1,0 +1,4 @@
+# For running downloaded exercises locally
+numpy
+pandas
+scikit-learn
