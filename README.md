@@ -1,6 +1,6 @@
 # Framecraft Python Lab
 
-Practice data science with 12 short Python exercises. Start by inspecting a student dataset with pandas, then clean the data, train a regression model, and compare its predictions with a baseline.
+Practice data science with 14 short Python exercises. Start by inspecting a student dataset with pandas, then clean the data, train a regression model, and compare its predictions with a baseline.
 
 [Open the live practice site](https://framecraft-python-lab.vercel.app)
 
@@ -11,7 +11,7 @@ Practice data science with 12 short Python exercises. Start by inspecting a stud
 | Pandas fundamentals | 1–4 | Preview rows, select a column, filter students, and group scores by branch. |
 | Data preprocessing | 5–7 | Count missing values, fill missing scores, and encode categories. |
 | Model training | 8–10 | Split training and test data, fit linear regression, and predict unseen scores. |
-| Model evaluation | 11–12 | Calculate mean absolute error and compare the model with a baseline. |
+| Model evaluation | 11–14 | Calculate mean absolute error and compare the model with a baseline, inspect the largest miss, and measure signed bias. |
 
 Each challenge includes starter data, two hints, an editor, and a step-by-step solution you can reveal after writing an attempt. Run your code to check the answer. The dashboard tracks completed exercises, difficulty, streaks, and topics to revisit. Drafts and progress stay in the current browser for that site address.
 
