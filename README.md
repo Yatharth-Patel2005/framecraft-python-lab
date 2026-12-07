@@ -1,5 +1,7 @@
 # Framecraft Python Lab
 
+[Practice in Framecraft](https://framecraft-python-lab.vercel.app/) · Open the exercise library and try model evaluation. Compare the largest individual error with the average error to see what a summary can hide.
+
 Practice data science with 14 short Python exercises. Start by inspecting a student dataset with pandas, then clean the data, train a regression model, and compare its predictions with a baseline.
 
 [![Framecraft Python practice](https://github.com/user-attachments/assets/8796afe0-bd44-41a9-b0be-be6f8c9c02a2)](https://framecraft-python-lab.vercel.app/)
