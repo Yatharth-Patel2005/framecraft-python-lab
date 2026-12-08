@@ -2,7 +2,7 @@
 
 [Practice in Framecraft](https://framecraft-python-lab.vercel.app/) · Open the exercise library and try model evaluation. Compare the largest individual error with the average error to see what a summary can hide.
 
-Practice data science with 14 short Python exercises. Start by inspecting a student dataset with pandas, then clean the data, train a regression model, and compare its predictions with a baseline.
+Practice data science with 15 short Python exercises. Start by inspecting a student dataset with pandas, then clean the data, train a regression model, and compare its predictions with a baseline.
 
 [![Framecraft Python practice](https://github.com/user-attachments/assets/8796afe0-bd44-41a9-b0be-be6f8c9c02a2)](https://framecraft-python-lab.vercel.app/)
 
@@ -15,7 +15,7 @@ Practice data science with 14 short Python exercises. Start by inspecting a stud
 | Pandas fundamentals | 1–4 | Preview rows, select a column, filter students, and group scores by branch. |
 | Data preprocessing | 5–7 | Count missing values, fill missing scores, and encode categories. |
 | Model training | 8–10 | Split training and test data, fit linear regression, and predict unseen scores. |
-| Model evaluation | 11–14 | Calculate mean absolute error and compare the model with a baseline, inspect the largest miss, and measure signed bias. |
+| Model evaluation | 11–15 | Calculate mean absolute error and compare the model with a baseline, inspect the largest miss, measure signed bias, and count predictions within a five-point tolerance. |
 
 Each challenge includes starter data, two hints, an editor, and a step-by-step solution you can reveal after writing an attempt. Run your code to check the answer. The dashboard tracks completed exercises, difficulty, streaks, and topics to revisit. Drafts and progress stay in the current browser for that site address.
 
