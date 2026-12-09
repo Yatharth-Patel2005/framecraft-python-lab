@@ -26,6 +26,17 @@ const lessons=[
   "Find each prediction’s distance from the recorded score.|Mark distances of five or less as hits.|Average the hit indicators to get the fraction.",
   "np.isscalar(result) and np.isclose(result, np.count_nonzero(np.abs(predicted - actual) <= 5) / actual.size)",
   "import numpy as np\n\nactual = np.array([60, 72, 81, 77, 90, 68])\npredicted = np.array([55, 74, 87, 82, 82, 68])"
+],
+[
+  "Measure maintenance alert precision",
+  "A technician inspects machines after a sensor raises an alert. Precision answers a question about that workload. Of the alerts that fired, how many led to a confirmed fault?",
+  "Write alert_precision(alerts, faults). The two NumPy arrays contain one row per inspection, with 1 for yes and 0 for no. Return the fraction of fired alerts with a confirmed fault. For this report, return 0.0 if no alerts fired.",
+  "Make a boolean mask for inspections where the sensor raised an alert. Those rows are the denominator.",
+  "Check whether the mask selects any rows. If it does, the mean of the selected fault flags gives the fraction you need.",
+  "def alert_precision(alerts, faults):\n    fired = alerts == 1\n    if not fired.any():\n        return 0.0\n    return faults[fired].mean()",
+  "Select the inspections where an alert fired.|Handle the case where there were no alerts.|Average the confirmed-fault flags among the selected inspections. In the sample, three of four alerts led to a confirmed fault.",
+  "np.isclose(alert_precision(alerts, faults), 0.75) and np.isclose(alert_precision(np.array([0, 1, 1, 1]), np.array([1, 0, 1, 0])), 1/3) and alert_precision(np.array([0, 0]), np.array([1, 0])) == 0.0",
+  "import numpy as np\n\n# One inspection per position in both arrays.\nalerts = np.array([1, 0, 1, 1, 0, 0, 1, 0, 0])\nfaults = np.array([1, 1, 0, 1, 0, 1, 1, 0, 1])"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:3;
