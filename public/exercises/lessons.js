@@ -37,6 +37,17 @@ const lessons=[
   "Select the inspections where an alert fired.|Handle the case where there were no alerts.|Average the confirmed-fault flags among the selected inspections. In the sample, three of four alerts led to a confirmed fault.",
   "np.isclose(alert_precision(alerts, faults), 0.75) and np.isclose(alert_precision(np.array([0, 1, 1, 1]), np.array([1, 0, 1, 0])), 1/3) and alert_precision(np.array([0, 0]), np.array([1, 0])) == 0.0",
   "import numpy as np\n\n# One inspection per position in both arrays.\nalerts = np.array([1, 0, 1, 1, 0, 0, 1, 0, 0])\nfaults = np.array([1, 1, 0, 1, 0, 1, 1, 0, 1])"
+],
+[
+  "Pool accuracy across shifts",
+  "Two shifts tested the same classifier. The morning crew reviewed ten predictions and the evening crew reviewed two. To find the share of all predictions that were correct, give each reviewed prediction equal weight.",
+  "Write pooled_accuracy(shifts). Each (correct, reviewed) pair gives the counts for one shift. Return the overall fraction correct. Return None if there were no reviews.",
+  "Start with the counts. The morning crew got nine right and the evening crew got one right. How many predictions were correct altogether?",
+  "Add up the reviewed counts separately. Check that total before dividing.",
+  "def pooled_accuracy(shifts):\n    correct_total = sum(correct for correct, reviewed in shifts)\n    reviewed_total = sum(reviewed for correct, reviewed in shifts)\n    if reviewed_total == 0:\n        return None\n    return correct_total / reviewed_total",
+  "Pool the correct predictions across shifts.|Pool the reviewed predictions, including shifts with zero reviews.|Divide the totals when reviews exist. In the sample, 10 of the 12 predictions were correct.",
+  "all(isclose(pooled_accuracy(rows), expected) for rows, expected in [(shifts, 10/12), ([(0, 0), (0, 3), (1, 1)], 1/4), ([(0, 5)], 0.0)]) and pooled_accuracy([]) is None and pooled_accuracy([(0, 0)]) is None",
+  "from math import isclose\n\n# Each pair is (predictions correct, predictions reviewed).\nshifts = [(9, 10), (1, 2)]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:3;
