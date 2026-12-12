@@ -48,6 +48,17 @@ const lessons=[
   "Pool the correct predictions across shifts.|Pool the reviewed predictions, including shifts with zero reviews.|Divide the totals when reviews exist. In the sample, 10 of the 12 predictions were correct.",
   "all(isclose(pooled_accuracy(rows), expected) for rows, expected in [(shifts, 10/12), ([(0, 0), (0, 3), (1, 1)], 1/4), ([(0, 5)], 0.0)]) and pooled_accuracy([]) is None and pooled_accuracy([(0, 0)]) is None",
   "from math import isclose\n\n# Each pair is (predictions correct, predictions reviewed).\nshifts = [(9, 10), (1, 2)]"
+],
+[
+  "Rank the first useful search result",
+  "A library search returns books in ranked order. Reciprocal rank measures how soon a reader finds the first useful book. A first-place hit scores 1, a second-place hit scores ½, and a list with no hits scores 0.",
+  "Write reciprocal_rank(hits). Each list contains 1 for a useful result and 0 for a miss, in display order. Return 1 divided by the position of the first hit, counting from 1. Return 0.0 if the list is empty or contains only misses.",
+  "Try walking through the results in order with enumerate(hits, start=1).",
+  "Once you find a hit, later books cannot change its position. Return zero after the loop if every result was a miss.",
+  "def reciprocal_rank(hits):\n    for position, hit in enumerate(hits, start=1):\n        if hit:\n            return 1 / position\n    return 0.0",
+  "Give the top result position 1.|Stop at the first useful book. In the example it appears third, so the score is 1/3.|Return zero when the list has no useful book.",
+  "all(isclose(reciprocal_rank(results), score) for results, score in [(hits, 1/3), ([1, 0, 1], 1.0), ([0, 1, 1], 0.5), ([0, 0, 0, 1], 0.25), ([0, 0], 0.0), ([], 0.0)])",
+  "from math import isclose\n\n# One library search, best-ranked book first.\nhits = [0, 0, 1, 0, 1]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:3;

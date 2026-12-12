@@ -2,7 +2,7 @@
 
 [Practice in Framecraft](https://framecraft-python-lab.vercel.app/) · Open the exercise library and try model evaluation. Compare the largest individual error with the average error to see what a summary can hide.
 
-Practice data science with 17 short Python exercises. Start by inspecting a student dataset with pandas, then clean the data, train a regression model, and compare its predictions with a baseline. The last two exercises use inspection records to measure alert precision and combine accuracy across shifts of different sizes.
+Practice data science with 18 short Python exercises. Start by inspecting a student dataset with pandas, then clean the data, train a regression model, and compare its predictions with a baseline. Later exercises cover alert precision, accuracy across shifts, and how far a reader must look for a useful library search result.
 
 [![Framecraft Python practice](https://github.com/user-attachments/assets/8796afe0-bd44-41a9-b0be-be6f8c9c02a2)](https://framecraft-python-lab.vercel.app/)
 
@@ -15,7 +15,7 @@ Practice data science with 17 short Python exercises. Start by inspecting a stud
 | Pandas fundamentals | 1–4 | Preview rows, select a column, filter students, and group scores by branch. |
 | Data preprocessing | 5–7 | Count missing values, fill missing scores, and encode categories. |
 | Model training | 8–10 | Split training and test data, fit linear regression, and predict unseen scores. |
-| Model evaluation | 11–17 | Compare model and baseline errors, inspect the largest miss and signed bias, count predictions within tolerance, measure alert precision, and pool accuracy across shifts. |
+| Model evaluation | 11–18 | Compare model and baseline errors, inspect the largest miss and signed bias, count predictions within tolerance, measure alert precision, pool accuracy across shifts, and evaluate search results with reciprocal rank. |
 
 Each challenge includes starter data, two hints, an editor, and a step-by-step solution you can reveal after writing an attempt. Run your code to check the answer. The dashboard tracks completed exercises, difficulty, streaks, and topics to revisit. Drafts and progress stay in the current browser for that site address.
 
