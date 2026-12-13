@@ -59,6 +59,17 @@ const lessons=[
   "Give the top result position 1.|Stop at the first useful book. In the example it appears third, so the score is 1/3.|Return zero when the list has no useful book.",
   "all(isclose(reciprocal_rank(results), score) for results, score in [(hits, 1/3), ([1, 0, 1], 1.0), ([0, 1, 1], 0.5), ([0, 0, 0, 1], 0.25), ([0, 0], 0.0), ([], 0.0)])",
   "from math import isclose\n\n# One library search, best-ranked book first.\nhits = [0, 0, 1, 0, 1]"
+],
+[
+  "Score a rain forecast",
+  "A forecast gives a chance of rain, and a rain gauge records whether it rained. The binary Brier score averages the squared gap between each probability and its outcome. A perfect forecast scores zero. A confident mistake costs more than a tentative one.",
+  "Write brier_score(days). Each (probability, outcome) pair gives a rain probability from 0 to 1 and an observed outcome of 1 for rain or 0 for dry. Return the mean squared gap, or None for an empty list.",
+  "Keep each probability as a fraction. For a forecast of 0.8 on a dry day, the gap is 0.8 and its square is 0.64.",
+  "Square each gap before you average. A wet day and a dry day can have gaps with opposite signs.",
+  "def brier_score(days):\n    if not days:\n        return None\n    return sum((probability - outcome) ** 2 for probability, outcome in days) / len(days)",
+  "Pair each forecast with its observed outcome.|Square the three sample gaps to get 0.04, 0.64, and 0.16.|Divide their sum by three for a score of 0.28.",
+  "all(isclose(brier_score(rows), expected, abs_tol=1e-12) for rows, expected in [(days, 0.28), ([(0, 0), (1, 1)], 0.0), ([(1, 0)], 1.0), ([(0.5, 0), (0.5, 1)], 0.25)]) and brier_score([]) is None",
+  "from math import isclose\n\n# (forecast probability of rain, observed rain) for each day\ndays = [(0.8, 1), (0.8, 0), (0.6, 1)]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:3;
