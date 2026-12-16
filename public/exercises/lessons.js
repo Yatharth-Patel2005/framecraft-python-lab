@@ -279,6 +279,17 @@ const lessons=[
   "The tie ends a run of one.|The final two days form the longest run.",
   "isclose(longest_run([(4,3),(3,3),(5,4),(4,2)]), 2, abs_tol=1e-9) and isclose(longest_run([(1,2)]), 0, abs_tol=1e-9) and isclose(longest_run([(2,1),(3,2),(0,1)]), 2, abs_tol=1e-9) and isclose(longest_run([]), 0, abs_tol=1e-9)",
   "from math import isclose\n\nrows = [(4,3),(3,3),(5,4),(4,2)]"
+],
+[
+  "Backtest a moving average",
+  "A weekly forecast should only use observations available before that week.",
+  "Write rolling_mae(rows). Given a chronological list of sales, predict each value starting at index 3 using the previous three values. Return mean absolute error or None if fewer than four values exist.",
+  "Slice from i minus 3 up to, but excluding, i.",
+  "Average over the number of predictions.",
+  "def rolling_mae(rows):\n    errors = []\n    for i in range(3, len(rows)):\n        prediction = sum(rows[i-3:i]) / 3\n        errors.append(abs(rows[i] - prediction))\n    return sum(errors) / len(errors) if errors else None",
+  "The first three sales average 6, so the first error is 4.|The next prediction is 8, giving zero error and an average of 2.",
+  "isclose(rolling_mae([4,6,8,10,8]), 2, abs_tol=1e-9) and isclose(rolling_mae([1,1,1,7]), 6, abs_tol=1e-9) and rolling_mae([1,2,3]) is None and rolling_mae([]) is None",
+  "from math import isclose\n\nrows = [4,6,8,10,8]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:3;
