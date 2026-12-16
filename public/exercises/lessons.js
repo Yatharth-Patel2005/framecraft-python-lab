@@ -92,6 +92,17 @@ const lessons=[
   "Ignore the real fault.|One of three healthy cases raised an alert.",
   "isclose(false_alarm_rate([(0,1),(0,0),(1,1),(0,0)]), 1/3, abs_tol=1e-9) and false_alarm_rate([(1,0)]) is None and isclose(false_alarm_rate([(0,0)]), 0, abs_tol=1e-9) and isclose(false_alarm_rate([(0,1)]), 1, abs_tol=1e-9)",
   "from math import isclose\n\nrows = [(0,1),(0,0),(1,1),(0,0)]"
+],
+[
+  "Balance precision and recall",
+  "A spam filter must catch unwanted mail while preserving legitimate messages. F1 combines both goals.",
+  "Write f1_score(rows). Each pair is (actual spam, flagged) as binary flags. Return twice the true positives divided by the sum of actual and predicted positives. Return None when the denominator is zero.",
+  "Count a true positive when both flags equal 1.",
+  "Each true positive contributes twice to the denominator.",
+  "def f1_score(rows):\n    total = sum(y + p for y, p in rows)\n    hits = sum(y * p for y, p in rows)\n    return 2 * hits / total if total else None",
+  "One flagged message is spam.|Two actual positives and two flags give an F1 of 0.5.",
+  "isclose(f1_score([(1,1),(1,0),(0,1),(0,0)]), 0.5, abs_tol=1e-9) and isclose(f1_score([(1,1),(1,0)]), 2/3, abs_tol=1e-9) and f1_score([(0,0)]) is None and isclose(f1_score([(1,0)]), 0, abs_tol=1e-9)",
+  "from math import isclose\n\nrows = [(1,1),(1,0),(0,1),(0,0)]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:3;
