@@ -2,7 +2,7 @@
 
 [Practice in Framecraft](https://framecraft-python-lab.vercel.app/) · Open the exercise library and try model evaluation. Compare the largest individual error with the average error to see what a summary can hide.
 
-Practice data science with 19 short Python exercises. Start by inspecting a student dataset with pandas, then clean the data, train a regression model, and compare its predictions with a baseline. Later exercises cover alert precision, accuracy across shifts, and how far a reader must look for a useful library search result.
+Practice data science with 47 short Python exercises. Start by inspecting a student dataset with pandas, then clean the data, train a regression model, and compare its predictions with a baseline. Later exercises cover alert precision, accuracy across shifts, and how far a reader must look for a useful library search result.
 
 [![Framecraft Python practice](https://github.com/user-attachments/assets/8796afe0-bd44-41a9-b0be-be6f8c9c02a2)](https://framecraft-python-lab.vercel.app/)
 
@@ -15,9 +15,21 @@ Practice data science with 19 short Python exercises. Start by inspecting a stud
 | Pandas fundamentals | 1–4 | Preview rows, select a column, filter students, and group scores by branch. |
 | Data preprocessing | 5–7 | Count missing values, fill missing scores, and encode categories. |
 | Model training | 8–10 | Split training and test data, fit linear regression, and predict unseen scores. |
-| Model evaluation | 11–19 | Compare model and baseline errors, inspect the largest miss and signed bias, count predictions within tolerance, measure alert precision, pool accuracy across shifts, evaluate search results with reciprocal rank, and score rain probabilities with the binary Brier score. |
+| Model evaluation basics | 11–19 | Compare model and baseline errors, inspect the largest miss and signed bias, count predictions within tolerance, measure alert precision, pool accuracy across shifts, evaluate search results with reciprocal rank, and score rain probabilities with the binary Brier score. |
+
+Exercises 20–47 continue the model evaluation track. Choose a starting point below.
 
 Each challenge includes starter data, two hints, an editor, and a step-by-step solution you can reveal after writing an attempt. Run your code to check the answer. The dashboard tracks completed exercises, difficulty, streaks, and topics to revisit. Drafts and progress stay in the current browser for that site address.
+
+### Choose a model evaluation challenge
+
+| Goal | Exercises | What to try |
+| --- | --- | --- |
+| Evaluate classifiers | 20–29 | [Start with recall](https://framecraft-python-lab.vercel.app/#exercise/19). Compare missed faults with false alarms, then choose a cutoff and check confidence. |
+| Backtest forecasts | 30–39 | [Start with delivery errors](https://framecraft-python-lab.vercel.app/#exercise/29). Compare RMSE and median error on an outlier, measure interval coverage, then predict sales using only prior observations. |
+| Evaluate search and recommendations | 40–47 | [Start with the first three results](https://framecraft-python-lab.vercel.app/#exercise/39). Move a relevant book down the list and see which metrics change. Finish by comparing two sets of recommendations. |
+
+To check your understanding, change one input and predict the result before running the function. For example, a sensor that never raises an alert misses every actual fault. If there are no faults at all, recall is undefined and the exercise expects `None`.
 
 ## Prerequisites
 
@@ -49,6 +61,16 @@ py -3.12 -m venv .venv
 ```
 
 Save the downloaded script in the repository root, edit your answer, and run it with the same interpreter. For the first exercise, use `.\.venv\Scripts\python exercise-1.py`. On macOS or Linux, create the environment with `python3 -m venv .venv` and use `.venv/bin/python` for installation and execution. Local script runs are independent of the browser progress tracker.
+
+## Check the exercise library
+
+With Node.js, Python and the packages in `requirements.txt` installed, run this from the repository root.
+
+```sh
+python tests/check_lessons.py
+```
+
+The checker loads the same lesson data as the site. It runs each reference solution with its starter data in a fresh Python namespace, checks the result and flags duplicate titles or missing fields. It executes repository code, so run it only on trusted changes.
 
 ## Repository layout
 
