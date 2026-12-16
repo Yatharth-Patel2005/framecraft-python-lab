@@ -246,6 +246,17 @@ const lessons=[
   "Both endpoint readings count.|The third reading falls outside, so coverage is 2/3.",
   "isclose(coverage([(10,10,14),(14,10,14),(16,10,14)]), 2/3, abs_tol=1e-9) and isclose(coverage([(0,0,0)]), 1, abs_tol=1e-9) and isclose(coverage([(5,6,7)]), 0, abs_tol=1e-9) and coverage([]) is None",
   "from math import isclose\n\nrows = [(10,10,14),(14,10,14),(16,10,14)]"
+],
+[
+  "Measure interval sharpness",
+  "Two models may cover the same share of cases using different interval widths.",
+  "Write mean_width(rows). Each pair is an ordered (lower, upper) range. Return mean width or None if empty. A point prediction has width zero.",
+  "Subtract each lower endpoint from its upper endpoint.",
+  "Include zero-width ranges in the count.",
+  "def mean_width(rows):\n    if not rows:\n        return None\n    return sum(hi - lo for lo, hi in rows) / len(rows)",
+  "The widths are 4, 0 and 5.|Their average is 3.",
+  "isclose(mean_width([(2,6),(3,3),(-2,3)]), 3, abs_tol=1e-9) and isclose(mean_width([(1,1)]), 0, abs_tol=1e-9) and isclose(mean_width([(-8,-3)]), 5, abs_tol=1e-9) and mean_width([]) is None",
+  "from math import isclose\n\nrows = [(2,6),(3,3),(-2,3)]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:3;
