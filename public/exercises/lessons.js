@@ -114,6 +114,17 @@ const lessons=[
   "The majority class is always correct.|The minority class is always wrong, so the average is 0.5.",
   "isclose(balanced_accuracy([(0,0),(0,0),(0,0),(1,0)]), 0.5, abs_tol=1e-9) and balanced_accuracy([(1,1)]) is None and isclose(balanced_accuracy([(0,0),(1,1),(1,0)]), 0.75, abs_tol=1e-9) and balanced_accuracy([]) is None",
   "from math import isclose\n\nrows = [(0,0),(0,0),(0,0),(1,0)]"
+],
+[
+  "Price screening errors",
+  "Missing a damaged shipment costs 20 units. Inspecting an undamaged one costs 3.",
+  "Write screening_cost(rows). Each binary pair is (damaged, flagged). Return the total cost of errors. Correct decisions cost zero.",
+  "Separate missed damage from false alarms.",
+  "Weight each count before adding.",
+  "def screening_cost(rows):\n    misses = rows.count((1, 0))\n    alarms = rows.count((0, 1))\n    return 20 * misses + 3 * alarms",
+  "Find one missed shipment and two false alarms.|Add 20 and 6 to get 26.",
+  "isclose(screening_cost([(1,0),(0,1),(1,1),(0,1)]), 26, abs_tol=1e-9) and isclose(screening_cost([]), 0, abs_tol=1e-9) and isclose(screening_cost([(0,0),(1,1)]), 0, abs_tol=1e-9) and isclose(screening_cost([(1,0),(1,0)]), 40, abs_tol=1e-9)",
+  "from math import isclose\n\nrows = [(1,0),(0,1),(1,1),(0,1)]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:3;
