@@ -312,6 +312,17 @@ const lessons=[
   "Two useful documents appear early.|There are four useful documents overall, so the share is 0.5.",
   "isclose(recall_at_three([1,1,0,1,1]), 0.5, abs_tol=1e-9) and isclose(recall_at_three([0,0,0,1]), 0, abs_tol=1e-9) and isclose(recall_at_three([1]), 1, abs_tol=1e-9) and recall_at_three([0,0]) is None and recall_at_three([]) is None",
   "from math import isclose\n\nrows = [1,1,0,1,1]"
+],
+[
+  "Measure top two hit rate",
+  "A reader is satisfied when at least one of the first two recommendations is useful.",
+  "Write hit_rate(rows). Each row is a ranked list of binary relevance flags for one reader. Return the fraction of readers with a hit in the first two positions. Empty rankings count as misses. Return None for no readers.",
+  "Use any on each two-item slice.",
+  "Each reader contributes at most one hit.",
+  "def hit_rate(rows):\n    if not rows:\n        return None\n    return sum(any(r[:2]) for r in rows) / len(rows)",
+  "The first reader has two matches but earns one hit.|The other readers have no early matches.",
+  "isclose(hit_rate([[1,1],[0,0,1],[]]), 1/3, abs_tol=1e-9) and isclose(hit_rate([[0,1],[1]]), 1, abs_tol=1e-9) and isclose(hit_rate([[]]), 0, abs_tol=1e-9) and hit_rate([]) is None",
+  "from math import isclose\n\nrows = [[1,1],[0,0,1],[]]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:3;
