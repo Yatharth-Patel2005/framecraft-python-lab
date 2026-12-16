@@ -257,6 +257,17 @@ const lessons=[
   "The widths are 4, 0 and 5.|Their average is 3.",
   "isclose(mean_width([(2,6),(3,3),(-2,3)]), 3, abs_tol=1e-9) and isclose(mean_width([(1,1)]), 0, abs_tol=1e-9) and isclose(mean_width([(-8,-3)]), 5, abs_tol=1e-9) and mean_width([]) is None",
   "from math import isclose\n\nrows = [(2,6),(3,3),(-2,3)]"
+],
+[
+  "Evaluate a high demand quantile",
+  "Stock shortages are costly, so a shop forecasts the 90th percentile of demand.",
+  "Write pinball_loss(rows). For each (actual, forecast), charge 0.9 per unit short and 0.1 per unit excess. Return average loss or None for no days.",
+  "Let the gap be actual minus forecast.",
+  "A negative gap means excess inventory. Multiply it by negative 0.1.",
+  "def pinball_loss(rows):\n    if not rows:\n        return None\n    gaps = (y - p for y, p in rows)\n    return sum(max(0.9 * g, -0.1 * g) for g in gaps) / len(rows)",
+  "Two units short cost 1.8.|Two extra units cost 0.2, bringing the daily average to 1.",
+  "isclose(pinball_loss([(12,10),(8,10)]), 1, abs_tol=1e-9) and isclose(pinball_loss([(0,10)]), 1, abs_tol=1e-9) and isclose(pinball_loss([(10,0)]), 9, abs_tol=1e-9) and isclose(pinball_loss([(4,4)]), 0, abs_tol=1e-9) and pinball_loss([]) is None",
+  "from math import isclose\n\nrows = [(12,10),(8,10)]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:3;
