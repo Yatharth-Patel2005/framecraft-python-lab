@@ -147,6 +147,17 @@ const lessons=[
   "Mean confidence is 0.8.|Accuracy is 0.5, leaving a gap of 0.3.",
   "isclose(confidence_gap([(0.9,1),(0.7,0)]), 0.3, abs_tol=1e-9) and isclose(confidence_gap([(0.6,1)]), -0.4, abs_tol=1e-9) and isclose(confidence_gap([(1,1)]), 0, abs_tol=1e-9) and confidence_gap([]) is None",
   "from math import isclose\n\nrows = [(0.9,1),(0.7,0)]"
+],
+[
+  "Score confident mistakes",
+  "A forecast that assigns almost no probability to the actual outcome should incur a large penalty.",
+  "Write log_loss(rows). Each pair is (probability of 1, binary outcome). Clamp probabilities to [0.001, 0.999]. Return the mean negative natural log of the observed outcome probability or None for empty input.",
+  "Use the complement for an outcome of 0.",
+  "Import log from math and average the penalties.",
+  "def log_loss(rows):\n    from math import log\n    if not rows:\n        return None\n    loss = 0\n    for p, y in rows:\n        p = min(0.999, max(0.001, p))\n        loss -= log(p if y else 1 - p)\n    return loss / len(rows)",
+  "Both observed outcomes have probability 0.8.|Their negative log is about 0.2231.",
+  "isclose(log_loss([(0.8,1),(0.2,0)]), 0.22314355131421, abs_tol=1e-9) and isclose(log_loss([(1,0),(0,1)]), 6.90775527898214, abs_tol=1e-9) and isclose(log_loss([(0.5,0)]), 0.693147180559945, abs_tol=1e-9) and log_loss([]) is None",
+  "from math import isclose\n\nrows = [(0.8,1),(0.2,0)]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:3;
