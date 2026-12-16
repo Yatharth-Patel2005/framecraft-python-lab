@@ -158,6 +158,17 @@ const lessons=[
   "Both observed outcomes have probability 0.8.|Their negative log is about 0.2231.",
   "isclose(log_loss([(0.8,1),(0.2,0)]), 0.22314355131421, abs_tol=1e-9) and isclose(log_loss([(1,0),(0,1)]), 6.90775527898214, abs_tol=1e-9) and isclose(log_loss([(0.5,0)]), 0.693147180559945, abs_tol=1e-9) and log_loss([]) is None",
   "from math import isclose\n\nrows = [(0.8,1),(0.2,0)]"
+],
+[
+  "Compare ranked probabilities",
+  "A ranking model should place positive cases above negatives even before you choose a threshold.",
+  "Write pair_auc(rows). Each row is (score, binary label). Compare every positive with every negative. Return the mean credit with 1 for a win, 0.5 for a tie and 0 for a loss. Return None if either class is absent.",
+  "Build two lists of scores.",
+  "Divide by the product of the two class counts.",
+  "def pair_auc(rows):\n    pos = [s for s, y in rows if y]\n    neg = [s for s, y in rows if not y]\n    if not pos or not neg:\n        return None\n    credit = sum((a > b) + 0.5 * (a == b) for a in pos for b in neg)\n    return credit / (len(pos) * len(neg))",
+  "The first positive wins twice.|The second wins once and ties once. Divide 3.5 by 4.",
+  "isclose(pair_auc([(0.9,1),(0.5,1),(0.5,0),(0.2,0)]), 0.875, abs_tol=1e-9) and isclose(pair_auc([(0,1),(1,0)]), 0, abs_tol=1e-9) and pair_auc([(1,1)]) is None and pair_auc([(0,0)]) is None",
+  "from math import isclose\n\nrows = [(0.9,1),(0.5,1),(0.5,0),(0.2,0)]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:3;
