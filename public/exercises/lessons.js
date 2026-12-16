@@ -334,6 +334,17 @@ const lessons=[
   "Relevant items occur at ranks 1 and 3.|Average 1 and 2/3 to get 5/6.",
   "isclose(average_precision([1,0,1,0]), 5/6, abs_tol=1e-9) and isclose(average_precision([0,1]), 0.5, abs_tol=1e-9) and isclose(average_precision([1,1,1]), 1, abs_tol=1e-9) and average_precision([0,0]) is None and average_precision([]) is None",
   "from math import isclose\n\nrows = [1,0,1,0]"
+],
+[
+  "Discount lower ranked results",
+  "People pay more attention to the first few search results. Discount each later result by its position.",
+  "Write dcg(rows). Given nonnegative relevance grades in rank order, sum grade divided by log2(rank + 1) using one-based ranks. Return zero for empty input.",
+  "Use log2 from math.",
+  "The first denominator is log2(2), which equals one.",
+  "def dcg(rows):\n    from math import log2\n    return sum(grade / log2(rank + 1) for rank, grade in enumerate(rows, 1))",
+  "The first result earns 3 points.|The third earns 2 divided by 2, giving a total of 4.",
+  "isclose(dcg([3,0,2]), 4, abs_tol=1e-9) and isclose(dcg([0,1]), 0.6309297535714575, abs_tol=1e-9) and isclose(dcg([5]), 5, abs_tol=1e-9) and isclose(dcg([]), 0, abs_tol=1e-9)",
+  "from math import isclose\n\nrows = [3,0,2]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:3;
