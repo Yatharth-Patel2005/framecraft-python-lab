@@ -345,6 +345,17 @@ const lessons=[
   "The first result earns 3 points.|The third earns 2 divided by 2, giving a total of 4.",
   "isclose(dcg([3,0,2]), 4, abs_tol=1e-9) and isclose(dcg([0,1]), 0.6309297535714575, abs_tol=1e-9) and isclose(dcg([5]), 5, abs_tol=1e-9) and isclose(dcg([]), 0, abs_tol=1e-9)",
   "from math import isclose\n\nrows = [3,0,2]"
+],
+[
+  "Normalize ranking quality",
+  "Different queries have different amounts of relevant material. Compare each ranking with its best possible ordering.",
+  "Write ndcg(rows). For nonnegative grades, divide discounted gain by the gain after sorting grades descending. Gain sums grade divided by log2(rank + 1) at one-based ranks. Return None for zero ideal gain.",
+  "Use one helper for both orders.",
+  "Sort a copy to preserve the observed ranking.",
+  "def ndcg(rows):\n    from math import log2\n    def gain(values):\n        return sum(g / log2(i + 1) for i, g in enumerate(values, 1))\n    ideal = gain(sorted(rows, reverse=True))\n    return gain(rows) / ideal if ideal else None",
+  "The only useful result earns 1 at rank 3.|It could earn 2 at rank 1, giving a ratio of 0.5.",
+  "isclose(ndcg([0,0,2]), 0.5, abs_tol=1e-9) and isclose(ndcg([3,2,1]), 1, abs_tol=1e-9) and isclose(ndcg([0,1]), 0.6309297535714575, abs_tol=1e-9) and ndcg([0,0]) is None and ndcg([]) is None",
+  "from math import isclose\n\nrows = [0,0,2]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:3;
