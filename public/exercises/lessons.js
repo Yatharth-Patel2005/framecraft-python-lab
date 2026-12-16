@@ -81,6 +81,17 @@ const lessons=[
   "Keep the three actual faults.|Two of them raised alerts, giving 2/3.",
   "isclose(recall([(1,1),(0,1),(1,0),(1,1)]), 2/3, abs_tol=1e-9) and recall([(0,1)]) is None and isclose(recall([(1,0)]), 0, abs_tol=1e-9) and recall([]) is None",
   "from math import isclose\n\nrows = [(1,1),(0,1),(1,0),(1,1)]"
+],
+[
+  "Measure false alarm rate",
+  "A factory wants to know how often healthy equipment triggers a needless inspection.",
+  "Write false_alarm_rate(rows). Each pair is (fault, alert), both binary. Return the fraction of healthy cases with an alert or None if no cases are healthy.",
+  "Select cases without faults.",
+  "The denominator counts all healthy machines.",
+  "def false_alarm_rate(rows):\n    healthy = [a for fault, a in rows if not fault]\n    return sum(healthy) / len(healthy) if healthy else None",
+  "Ignore the real fault.|One of three healthy cases raised an alert.",
+  "isclose(false_alarm_rate([(0,1),(0,0),(1,1),(0,0)]), 1/3, abs_tol=1e-9) and false_alarm_rate([(1,0)]) is None and isclose(false_alarm_rate([(0,0)]), 0, abs_tol=1e-9) and isclose(false_alarm_rate([(0,1)]), 1, abs_tol=1e-9)",
+  "from math import isclose\n\nrows = [(0,1),(0,0),(1,1),(0,0)]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:3;
