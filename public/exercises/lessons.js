@@ -367,6 +367,17 @@ const lessons=[
   "Five positions include three distinct IDs.|Two slots are repeats, so the share is 0.4.",
   "isclose(duplicate_share([5,2,5,7,5]), 0.4, abs_tol=1e-9) and isclose(duplicate_share([1,1,1]), 2/3, abs_tol=1e-9) and isclose(duplicate_share([1,2]), 0, abs_tol=1e-9) and duplicate_share([]) is None",
   "from math import isclose\n\nrows = [5,2,5,7,5]"
+],
+[
+  "Compare recommendation lists",
+  "Two recommenders may return the same titles in a different order. Compare their sets of titles.",
+  "Write jaccard(rows). Input contains exactly two lists of book IDs. Return intersection size divided by union size, ignoring duplicates. Return None when both lists are empty.",
+  "Convert each list to a set.",
+  "Use the intersection and union methods.",
+  "def jaccard(rows):\n    left, right = map(set, rows)\n    either = left.union(right)\n    return len(left.intersection(right)) / len(either) if either else None",
+  "The lists share book 2.|Together they contain three distinct titles, giving 1/3.",
+  "isclose(jaccard([[1,2,2],[2,3]]), 1/3, abs_tol=1e-9) and isclose(jaccard([[3,1],[1,3]]), 1, abs_tol=1e-9) and isclose(jaccard([[],[4]]), 0, abs_tol=1e-9) and jaccard([[],[]]) is None",
+  "from math import isclose\n\nrows = [[1,2,2],[2,3]]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:3;
