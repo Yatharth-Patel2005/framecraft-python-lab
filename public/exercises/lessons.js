@@ -125,6 +125,17 @@ const lessons=[
   "Find one missed shipment and two false alarms.|Add 20 and 6 to get 26.",
   "isclose(screening_cost([(1,0),(0,1),(1,1),(0,1)]), 26, abs_tol=1e-9) and isclose(screening_cost([]), 0, abs_tol=1e-9) and isclose(screening_cost([(0,0),(1,1)]), 0, abs_tol=1e-9) and isclose(screening_cost([(1,0),(1,0)]), 40, abs_tol=1e-9)",
   "from math import isclose\n\nrows = [(1,0),(0,1),(1,1),(0,1)]"
+],
+[
+  "Choose a decision threshold",
+  "A support team can route requests using one of three confidence cutoffs.",
+  "Write best_threshold(rows). Each pair is (score, actual binary label). Predict 1 at or above the cutoff. Return the most accurate cutoff among 0.3, 0.5 and 0.7, choosing the largest on ties. Return None for no rows.",
+  "Count correct decisions at each candidate.",
+  "Compare tuples of correct count and cutoff.",
+  "def best_threshold(rows):\n    if not rows:\n        return None\n    def hits(t):\n        return sum((s >= t) == y for s, y in rows)\n    return max((hits(t), t) for t in (0.3, 0.5, 0.7))[1]",
+  "At 0.3 a negative is flagged.|At 0.7 a positive is missed. Only 0.5 gets every row right.",
+  "isclose(best_threshold([(0.4,0),(0.5,1),(0.8,1)]), 0.5, abs_tol=1e-9) and isclose(best_threshold([(0.9,1)]), 0.7, abs_tol=1e-9) and isclose(best_threshold([(0.3,1)]), 0.3, abs_tol=1e-9) and best_threshold([]) is None",
+  "from math import isclose\n\nrows = [(0.4,0),(0.5,1),(0.8,1)]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:3;
