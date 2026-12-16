@@ -169,6 +169,17 @@ const lessons=[
   "The first positive wins twice.|The second wins once and ties once. Divide 3.5 by 4.",
   "isclose(pair_auc([(0.9,1),(0.5,1),(0.5,0),(0.2,0)]), 0.875, abs_tol=1e-9) and isclose(pair_auc([(0,1),(1,0)]), 0, abs_tol=1e-9) and pair_auc([(1,1)]) is None and pair_auc([(0,0)]) is None",
   "from math import isclose\n\nrows = [(0.9,1),(0.5,1),(0.5,0),(0.2,0)]"
+],
+[
+  "Audit abstaining predictions",
+  "A classifier sends ambiguous requests to a human reviewer. Measure accuracy on automatic decisions alone.",
+  "Write selective_accuracy(rows). Each pair is (actual, predicted). Predictions are binary or None for review. Return accuracy among decisions or None if all are deferred.",
+  "Use an explicit None check to retain zero predictions.",
+  "Compare labels only after filtering.",
+  "def selective_accuracy(rows):\n    hits = [y == p for y, p in rows if p is not None]\n    return sum(hits) / len(hits) if hits else None",
+  "Skip the deferred request.|Two of the three remaining decisions are correct.",
+  "isclose(selective_accuracy([(1,None),(0,0),(1,1),(1,0)]), 2/3, abs_tol=1e-9) and selective_accuracy([(1,None)]) is None and isclose(selective_accuracy([(0,0)]), 1, abs_tol=1e-9) and selective_accuracy([]) is None",
+  "from math import isclose\n\nrows = [(1,None),(0,0),(1,1),(1,0)]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:3;
