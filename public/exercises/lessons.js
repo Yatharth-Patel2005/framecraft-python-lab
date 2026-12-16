@@ -213,6 +213,17 @@ const lessons=[
   "The two weighted errors are 6 and 4.|Divide by four units of weight.",
   "isclose(weighted_mae([(5,3,3),(4,8,1)]), 2.5, abs_tol=1e-9) and weighted_mae([(10,0,0)]) is None and isclose(weighted_mae([(2,2,2),(0,9,1)]), 3, abs_tol=1e-9) and weighted_mae([]) is None",
   "from math import isclose\n\nrows = [(5,3,3),(4,8,1)]"
+],
+[
+  "Normalize demand errors",
+  "Two stores with different sales volumes need a common scale for forecast error.",
+  "Write wape(rows). Each pair is (units sold, estimate). Return total absolute error divided by total absolute sales as a fraction or None for zero sales.",
+  "Keep errors on days with no sales.",
+  "Sum first, then divide once.",
+  "def wape(rows):\n    volume = sum(abs(y) for y, _ in rows)\n    return sum(abs(y - p) for y, p in rows) / volume if volume else None",
+  "Include the 2 extra units forecast on a zero-sales day.|The combined error is 5 against 20 sold.",
+  "isclose(wape([(0,2),(20,17)]), 0.25, abs_tol=1e-9) and wape([(0,3)]) is None and isclose(wape([(5,6),(5,4)]), 0.2, abs_tol=1e-9) and wape([]) is None",
+  "from math import isclose\n\nrows = [(0,2),(20,17)]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:3;
