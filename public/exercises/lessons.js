@@ -180,6 +180,17 @@ const lessons=[
   "Skip the deferred request.|Two of the three remaining decisions are correct.",
   "isclose(selective_accuracy([(1,None),(0,0),(1,1),(1,0)]), 2/3, abs_tol=1e-9) and selective_accuracy([(1,None)]) is None and isclose(selective_accuracy([(0,0)]), 1, abs_tol=1e-9) and selective_accuracy([]) is None",
   "from math import isclose\n\nrows = [(1,None),(0,0),(1,1),(1,0)]"
+],
+[
+  "Penalize large delivery misses",
+  "A few severe delivery delays can matter more than many small ones.",
+  "Write rmse(rows). Each pair is (actual minutes, predicted minutes). Return root mean squared error or None for no deliveries.",
+  "Square each error before summing.",
+  "Take the square root after dividing by the count.",
+  "def rmse(rows):\n    from math import sqrt\n    if not rows:\n        return None\n    return sqrt(sum((y - p) ** 2 for y, p in rows) / len(rows))",
+  "The squared errors are 9 and 16.|Take the square root of 12.5.",
+  "isclose(rmse([(10,13),(20,16)]), 12.5**0.5, abs_tol=1e-9) and isclose(rmse([(3,3)]), 0, abs_tol=1e-9) and isclose(rmse([(9,2)]), 7, abs_tol=1e-9) and rmse([]) is None",
+  "from math import isclose\n\nrows = [(10,13),(20,16)]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:3;
