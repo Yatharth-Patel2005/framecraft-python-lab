@@ -70,6 +70,17 @@ const lessons=[
   "Pair each forecast with its observed outcome.|Square the three sample gaps to get 0.04, 0.64, and 0.16.|Divide their sum by three for a score of 0.28.",
   "all(isclose(brier_score(rows), expected, abs_tol=1e-12) for rows, expected in [(days, 0.28), ([(0, 0), (1, 1)], 0.0), ([(1, 0)], 1.0), ([(0.5, 0), (0.5, 1)], 0.25)]) and brier_score([]) is None",
   "from math import isclose\n\n# (forecast probability of rain, observed rain) for each day\ndays = [(0.8, 1), (0.8, 0), (0.6, 1)]"
+],
+[
+  "Catch missed faults",
+  "A machine sensor can stay silent even when a part fails. Recall measures the share of real faults that trigger alerts.",
+  "Write recall(rows). Each pair is (fault, alert) with binary flags. Return recall or None if there are no faults.",
+  "Only include rows with fault equal to 1.",
+  "Average the alerts on those rows.",
+  "def recall(rows):\n    alerts = [alert for fault, alert in rows if fault]\n    return sum(alerts) / len(alerts) if alerts else None",
+  "Keep the three actual faults.|Two of them raised alerts, giving 2/3.",
+  "isclose(recall([(1,1),(0,1),(1,0),(1,1)]), 2/3, abs_tol=1e-9) and recall([(0,1)]) is None and isclose(recall([(1,0)]), 0, abs_tol=1e-9) and recall([]) is None",
+  "from math import isclose\n\nrows = [(1,1),(0,1),(1,0),(1,1)]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:3;
