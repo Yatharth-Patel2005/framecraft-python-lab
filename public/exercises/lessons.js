@@ -103,6 +103,17 @@ const lessons=[
   "One flagged message is spam.|Two actual positives and two flags give an F1 of 0.5.",
   "isclose(f1_score([(1,1),(1,0),(0,1),(0,0)]), 0.5, abs_tol=1e-9) and isclose(f1_score([(1,1),(1,0)]), 2/3, abs_tol=1e-9) and f1_score([(0,0)]) is None and isclose(f1_score([(1,0)]), 0, abs_tol=1e-9)",
   "from math import isclose\n\nrows = [(1,1),(1,0),(0,1),(0,0)]"
+],
+[
+  "Score imbalanced classes",
+  "A model that always predicts the common class can look accurate. Give both classes equal influence.",
+  "Write balanced_accuracy(rows). Each pair is (actual, predicted) with binary labels. Average the accuracy of class 0 and class 1. Return None if either class is absent.",
+  "Collect correct prediction flags separately for each actual label.",
+  "Average the two rates without weighting them by class size.",
+  "def balanced_accuracy(rows):\n    rates = []\n    for label in (0, 1):\n        hits = [p == y for y, p in rows if y == label]\n        if not hits:\n            return None\n        rates.append(sum(hits) / len(hits))\n    return sum(rates) / 2",
+  "The majority class is always correct.|The minority class is always wrong, so the average is 0.5.",
+  "isclose(balanced_accuracy([(0,0),(0,0),(0,0),(1,0)]), 0.5, abs_tol=1e-9) and balanced_accuracy([(1,1)]) is None and isclose(balanced_accuracy([(0,0),(1,1),(1,0)]), 0.75, abs_tol=1e-9) and balanced_accuracy([]) is None",
+  "from math import isclose\n\nrows = [(0,0),(0,0),(0,0),(1,0)]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:3;
