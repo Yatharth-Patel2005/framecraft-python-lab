@@ -356,6 +356,17 @@ const lessons=[
   "The only useful result earns 1 at rank 3.|It could earn 2 at rank 1, giving a ratio of 0.5.",
   "isclose(ndcg([0,0,2]), 0.5, abs_tol=1e-9) and isclose(ndcg([3,2,1]), 1, abs_tol=1e-9) and isclose(ndcg([0,1]), 0.6309297535714575, abs_tol=1e-9) and ndcg([0,0]) is None and ndcg([]) is None",
   "from math import isclose\n\nrows = [0,0,2]"
+],
+[
+  "Count duplicate recommendation slots",
+  "Repeated recommendations waste space even when they appear far apart.",
+  "Write duplicate_share(rows). Given a list of book IDs, return the fraction of positions that repeat an earlier ID. Return None if the list is empty.",
+  "Each distinct ID has one first appearance.",
+  "Subtract the count of unique IDs from the list length.",
+  "def duplicate_share(rows):\n    if not rows:\n        return None\n    return (len(rows) - len(set(rows))) / len(rows)",
+  "Five positions include three distinct IDs.|Two slots are repeats, so the share is 0.4.",
+  "isclose(duplicate_share([5,2,5,7,5]), 0.4, abs_tol=1e-9) and isclose(duplicate_share([1,1,1]), 2/3, abs_tol=1e-9) and isclose(duplicate_share([1,2]), 0, abs_tol=1e-9) and duplicate_share([]) is None",
+  "from math import isclose\n\nrows = [5,2,5,7,5]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:3;
