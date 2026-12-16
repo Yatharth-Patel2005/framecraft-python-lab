@@ -235,6 +235,17 @@ const lessons=[
   "The actual mean is 2 and the spread is 2.|One squared error of 1 gives a score of 0.5.",
   "isclose(r_squared([(1,1),(2,3),(3,3)]), 0.5, abs_tol=1e-9) and isclose(r_squared([(0,2),(2,0)]), -3, abs_tol=1e-9) and r_squared([(4,4),(4,3)]) is None and r_squared([]) is None",
   "from math import isclose\n\nrows = [(1,1),(2,3),(3,3)]"
+],
+[
+  "Check interval coverage",
+  "A weather model publishes a temperature range for each day. Count how often it covers the reading.",
+  "Write coverage(rows). Each triple is (reading, lower bound, upper bound). Return the share within the inclusive bounds or None if empty.",
+  "A reading on either endpoint counts.",
+  "Python supports chained comparisons.",
+  "def coverage(rows):\n    if not rows:\n        return None\n    return sum(lo <= y <= hi for y, lo, hi in rows) / len(rows)",
+  "Both endpoint readings count.|The third reading falls outside, so coverage is 2/3.",
+  "isclose(coverage([(10,10,14),(14,10,14),(16,10,14)]), 2/3, abs_tol=1e-9) and isclose(coverage([(0,0,0)]), 1, abs_tol=1e-9) and isclose(coverage([(5,6,7)]), 0, abs_tol=1e-9) and coverage([]) is None",
+  "from math import isclose\n\nrows = [(10,10,14),(14,10,14),(16,10,14)]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:3;
