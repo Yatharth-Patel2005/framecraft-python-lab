@@ -290,6 +290,17 @@ const lessons=[
   "The first three sales average 6, so the first error is 4.|The next prediction is 8, giving zero error and an average of 2.",
   "isclose(rolling_mae([4,6,8,10,8]), 2, abs_tol=1e-9) and isclose(rolling_mae([1,1,1,7]), 6, abs_tol=1e-9) and rolling_mae([1,2,3]) is None and rolling_mae([]) is None",
   "from math import isclose\n\nrows = [4,6,8,10,8]"
+],
+[
+  "Inspect the first three results",
+  "A library search displays three books before a reader scrolls.",
+  "Write precision_at_three(rows). Given ranked relevance flags, return the fraction of relevant results among the first three. Count missing positions as zero.",
+  "Only the first three flags matter.",
+  "Divide by three even for short lists.",
+  "def precision_at_three(rows):\n    return sum(rows[:3]) / 3",
+  "The top three contain two useful books.|The fourth book is outside the visible area.",
+  "isclose(precision_at_three([1,0,1,1]), 2/3, abs_tol=1e-9) and isclose(precision_at_three([1]), 1/3, abs_tol=1e-9) and isclose(precision_at_three([0,0,0,1]), 0, abs_tol=1e-9) and isclose(precision_at_three([]), 0, abs_tol=1e-9)",
+  "from math import isclose\n\nrows = [1,0,1,1]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:3;
