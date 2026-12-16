@@ -224,6 +224,17 @@ const lessons=[
   "Include the 2 extra units forecast on a zero-sales day.|The combined error is 5 against 20 sold.",
   "isclose(wape([(0,2),(20,17)]), 0.25, abs_tol=1e-9) and wape([(0,3)]) is None and isclose(wape([(5,6),(5,4)]), 0.2, abs_tol=1e-9) and wape([]) is None",
   "from math import isclose\n\nrows = [(0,2),(20,17)]"
+],
+[
+  "Explain variation in scores",
+  "An average-only prediction provides a useful comparison for a regression model.",
+  "Write r_squared(rows). Each pair is (actual score, predicted score). Return 1 minus squared residual sum divided by squared deviation from the actual mean. Return None for missing or constant actual scores.",
+  "Calculate the mean of the first values only.",
+  "Allow a negative result when the model does worse than the mean.",
+  "def r_squared(rows):\n    if not rows:\n        return None\n    avg = sum(y for y, _ in rows) / len(rows)\n    spread = sum((y - avg) ** 2 for y, _ in rows)\n    return 1 - sum((y - p) ** 2 for y, p in rows) / spread if spread else None",
+  "The actual mean is 2 and the spread is 2.|One squared error of 1 gives a score of 0.5.",
+  "isclose(r_squared([(1,1),(2,3),(3,3)]), 0.5, abs_tol=1e-9) and isclose(r_squared([(0,2),(2,0)]), -3, abs_tol=1e-9) and r_squared([(4,4),(4,3)]) is None and r_squared([]) is None",
+  "from math import isclose\n\nrows = [(1,1),(2,3),(3,3)]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:3;
