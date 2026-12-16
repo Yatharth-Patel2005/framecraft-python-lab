@@ -136,6 +136,17 @@ const lessons=[
   "At 0.3 a negative is flagged.|At 0.7 a positive is missed. Only 0.5 gets every row right.",
   "isclose(best_threshold([(0.4,0),(0.5,1),(0.8,1)]), 0.5, abs_tol=1e-9) and isclose(best_threshold([(0.9,1)]), 0.7, abs_tol=1e-9) and isclose(best_threshold([(0.3,1)]), 0.3, abs_tol=1e-9) and best_threshold([]) is None",
   "from math import isclose\n\nrows = [(0.4,0),(0.5,1),(0.8,1)]"
+],
+[
+  "Estimate confidence drift",
+  "Overconfident forecasts can lead teams to underestimate uncertainty.",
+  "Write confidence_gap(rows). Each pair is (confidence, correct flag). Return mean confidence minus accuracy, or None for empty input.",
+  "Subtract each correctness flag from its confidence.",
+  "Keep the sign so underconfidence stays negative.",
+  "def confidence_gap(rows):\n    if not rows:\n        return None\n    return sum(c - hit for c, hit in rows) / len(rows)",
+  "Mean confidence is 0.8.|Accuracy is 0.5, leaving a gap of 0.3.",
+  "isclose(confidence_gap([(0.9,1),(0.7,0)]), 0.3, abs_tol=1e-9) and isclose(confidence_gap([(0.6,1)]), -0.4, abs_tol=1e-9) and isclose(confidence_gap([(1,1)]), 0, abs_tol=1e-9) and confidence_gap([]) is None",
+  "from math import isclose\n\nrows = [(0.9,1),(0.7,0)]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:3;
