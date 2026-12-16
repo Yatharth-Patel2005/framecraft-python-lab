@@ -191,6 +191,17 @@ const lessons=[
   "The squared errors are 9 and 16.|Take the square root of 12.5.",
   "isclose(rmse([(10,13),(20,16)]), 12.5**0.5, abs_tol=1e-9) and isclose(rmse([(3,3)]), 0, abs_tol=1e-9) and isclose(rmse([(9,2)]), 7, abs_tol=1e-9) and rmse([]) is None",
   "from math import isclose\n\nrows = [(10,13),(20,16)]"
+],
+[
+  "Find the typical forecast miss",
+  "One huge outlier can pull the mean far from a typical day.",
+  "Write median_error(rows). Each pair is (actual, forecast). Return the median absolute error or None if empty.",
+  "Take absolute differences first.",
+  "The statistics module handles both even and odd lengths.",
+  "def median_error(rows):\n    from statistics import median\n    return median(abs(y - p) for y, p in rows) if rows else None",
+  "Sort the absolute errors into 1, 2 and 100.|Select the middle error of 2.",
+  "isclose(median_error([(5,6),(4,2),(100,0)]), 2, abs_tol=1e-9) and isclose(median_error([(10,8),(0,6)]), 4, abs_tol=1e-9) and isclose(median_error([(5,5)]), 0, abs_tol=1e-9) and median_error([]) is None",
+  "from math import isclose\n\nrows = [(5,6),(4,2),(100,0)]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:3;
