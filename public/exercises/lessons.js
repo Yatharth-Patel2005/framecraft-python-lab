@@ -301,6 +301,17 @@ const lessons=[
   "The top three contain two useful books.|The fourth book is outside the visible area.",
   "isclose(precision_at_three([1,0,1,1]), 2/3, abs_tol=1e-9) and isclose(precision_at_three([1]), 1/3, abs_tol=1e-9) and isclose(precision_at_three([0,0,0,1]), 0, abs_tol=1e-9) and isclose(precision_at_three([]), 0, abs_tol=1e-9)",
   "from math import isclose\n\nrows = [1,0,1,1]"
+],
+[
+  "Find relevant results above the fold",
+  "A search engine may show good first results yet bury many other useful documents.",
+  "Write recall_at_three(rows). Given all binary relevance flags in rank order, return the fraction of all relevant items within the first three ranks. Return None if nothing is relevant.",
+  "Count relevant results across the entire list.",
+  "Only the numerator uses a three-item slice.",
+  "def recall_at_three(rows):\n    total = sum(rows)\n    return sum(rows[:3]) / total if total else None",
+  "Two useful documents appear early.|There are four useful documents overall, so the share is 0.5.",
+  "isclose(recall_at_three([1,1,0,1,1]), 0.5, abs_tol=1e-9) and isclose(recall_at_three([0,0,0,1]), 0, abs_tol=1e-9) and isclose(recall_at_three([1]), 1, abs_tol=1e-9) and recall_at_three([0,0]) is None and recall_at_three([]) is None",
+  "from math import isclose\n\nrows = [1,1,0,1,1]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:3;
