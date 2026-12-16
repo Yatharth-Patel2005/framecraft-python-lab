@@ -202,6 +202,17 @@ const lessons=[
   "Sort the absolute errors into 1, 2 and 100.|Select the middle error of 2.",
   "isclose(median_error([(5,6),(4,2),(100,0)]), 2, abs_tol=1e-9) and isclose(median_error([(10,8),(0,6)]), 4, abs_tol=1e-9) and isclose(median_error([(5,5)]), 0, abs_tol=1e-9) and median_error([]) is None",
   "from math import isclose\n\nrows = [(5,6),(4,2),(100,0)]"
+],
+[
+  "Weight important orders",
+  "A larger contract carries more weight in a demand forecast.",
+  "Write weighted_mae(rows). Each triple is (actual, predicted, nonnegative weight). Return the weighted mean absolute error, or None for zero total weight.",
+  "Multiply each absolute error by its weight.",
+  "Divide by the total weight, including weights on perfect predictions.",
+  "def weighted_mae(rows):\n    total = sum(w for _, _, w in rows)\n    if total == 0:\n        return None\n    return sum(abs(y - p) * w for y, p, w in rows) / total",
+  "The two weighted errors are 6 and 4.|Divide by four units of weight.",
+  "isclose(weighted_mae([(5,3,3),(4,8,1)]), 2.5, abs_tol=1e-9) and weighted_mae([(10,0,0)]) is None and isclose(weighted_mae([(2,2,2),(0,9,1)]), 3, abs_tol=1e-9) and weighted_mae([]) is None",
+  "from math import isclose\n\nrows = [(5,3,3),(4,8,1)]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:3;
