@@ -268,6 +268,17 @@ const lessons=[
   "Two units short cost 1.8.|Two extra units cost 0.2, bringing the daily average to 1.",
   "isclose(pinball_loss([(12,10),(8,10)]), 1, abs_tol=1e-9) and isclose(pinball_loss([(0,10)]), 1, abs_tol=1e-9) and isclose(pinball_loss([(10,0)]), 9, abs_tol=1e-9) and isclose(pinball_loss([(4,4)]), 0, abs_tol=1e-9) and pinball_loss([]) is None",
   "from math import isclose\n\nrows = [(12,10),(8,10)]"
+],
+[
+  "Track consecutive misses",
+  "Several consecutive underestimates can exhaust warehouse reserves.",
+  "Write longest_run(rows). Given chronological (actual, forecast) pairs, return the longest consecutive run where actual exceeds forecast. Return zero for no misses.",
+  "Reset your counter on a tie or an overestimate.",
+  "Update the best length during each iteration so a run at the end counts.",
+  "def longest_run(rows):\n    best = run = 0\n    for y, p in rows:\n        run = run + 1 if y > p else 0\n        best = max(best, run)\n    return best",
+  "The tie ends a run of one.|The final two days form the longest run.",
+  "isclose(longest_run([(4,3),(3,3),(5,4),(4,2)]), 2, abs_tol=1e-9) and isclose(longest_run([(1,2)]), 0, abs_tol=1e-9) and isclose(longest_run([(2,1),(3,2),(0,1)]), 2, abs_tol=1e-9) and isclose(longest_run([]), 0, abs_tol=1e-9)",
+  "from math import isclose\n\nrows = [(4,3),(3,3),(5,4),(4,2)]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:3;
