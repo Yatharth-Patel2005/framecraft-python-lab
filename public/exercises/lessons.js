@@ -323,6 +323,17 @@ const lessons=[
   "The first reader has two matches but earns one hit.|The other readers have no early matches.",
   "isclose(hit_rate([[1,1],[0,0,1],[]]), 1/3, abs_tol=1e-9) and isclose(hit_rate([[0,1],[1]]), 1, abs_tol=1e-9) and isclose(hit_rate([[]]), 0, abs_tol=1e-9) and hit_rate([]) is None",
   "from math import isclose\n\nrows = [[1,1],[0,0,1],[]]"
+],
+[
+  "Average precision at relevant ranks",
+  "A useful result deserves more credit when earlier results are useful too.",
+  "Write average_precision(rows). Given binary relevance in rank order, average precision at the positions of all relevant items. Return None if no item is relevant.",
+  "Number ranks from one and maintain a running hit count.",
+  "Record hits divided by rank only at a relevant item.",
+  "def average_precision(rows):\n    scores = []\n    for rank, hit in enumerate(rows, 1):\n        if hit:\n            scores.append((len(scores) + 1) / rank)\n    return sum(scores) / len(scores) if scores else None",
+  "Relevant items occur at ranks 1 and 3.|Average 1 and 2/3 to get 5/6.",
+  "isclose(average_precision([1,0,1,0]), 5/6, abs_tol=1e-9) and isclose(average_precision([0,1]), 0.5, abs_tol=1e-9) and isclose(average_precision([1,1,1]), 1, abs_tol=1e-9) and average_precision([0,0]) is None and average_precision([]) is None",
+  "from math import isclose\n\nrows = [1,0,1,0]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:3;
