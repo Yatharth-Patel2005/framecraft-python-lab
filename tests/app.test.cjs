@@ -1,0 +1,92 @@
+// Run from the repository root with node --test tests/app.test.cjs
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
+const vm = require('node:vm');
+
+const scripts = ['exercises/lessons.js', 'scripts/app.js'].map(file =>
+  new vm.Script(readFileSync(join(__dirname, '..', 'public', file), 'utf8'), { filename: file })
+);
+
+// Exercise the real scripts with just the DOM and storage methods the library uses.
+function openLibrary(storage) {
+  const notices = [];
+  const elements = {
+    '#app': { before: notice => notices.push(notice) },
+    '#nav': {}, '#list': {}, '.filters': {},
+    '#q': { value: '' }, '#topic': { value: '' }, '#status': { value: 'All exercises' }
+  };
+  const page = vm.createContext({
+    window: {}, location: { hash: '#library' }, localStorage: storage,
+    document: {
+      querySelector: selector => elements[selector],
+      createElement: () => ({ setAttribute() {} })
+    },
+    clearTimeout, scrollTo() {}
+  });
+  for (const script of scripts) script.runInContext(page);
+  return {
+    notices,
+    run: code => vm.runInContext(code, page),
+    search(query, topic = '', status = 'All exercises') {
+      elements['#q'].value = query;
+      elements['#topic'].value = topic;
+      elements['#status'].value = status;
+      elements['.filters'].oninput();
+      return elements['#list'].innerHTML;
+    }
+  };
+}
+
+test('partial progress survives a save and reload', () => {
+  let raw = JSON.stringify({ done: { 0: true } });
+  const storage = {
+    getItem: () => raw,
+    setItem(key, value) {
+      assert.equal(key, 'framecraft-v1');
+      raw = value;
+    }
+  };
+  const app = openLibrary(storage);
+  app.run('s.draft[1] = "result = df.score"; save()');
+  const reopened = openLibrary(storage);
+  assert.equal(reopened.run('s.draft[1]'), 'result = df.score');
+  assert.equal(reopened.run('s.done[0]'), true);
+  assert.equal(reopened.notices.length, 0);
+});
+
+test('blocked or malformed storage stays untouched during practice', () => {
+  for (const getItem of [() => { throw new Error('blocked'); }, () => '{', () => 'null', () => '{"draft":[]}']) {
+    let writes = 0;
+    const app = openLibrary({ getItem, setItem() { writes++; } });
+    app.run('s.draft[0] = "work in progress"; save()');
+    assert.equal(app.run('s.draft[0]'), 'work in progress');
+    assert.equal(writes, 0);
+    assert.equal(app.notices.length, 1);
+  }
+});
+
+test('a quota error warns once and keeps the draft in memory', () => {
+  const app = openLibrary({ getItem: () => null, setItem() { throw new Error('quota'); } });
+  app.run('s.draft[0] = "first"; save(); s.draft[0] = "second"; save()');
+  assert.equal(app.run('s.draft[0]'), 'second');
+  assert.equal(app.notices.length, 1);
+});
+
+test('search combines terms across titles, topics, concepts and tasks', () => {
+  const app = openLibrary({ getItem: () => null });
+  const rain = /Score a rain forecast/;
+  assert.match(app.search('  BRIER    rain evaluation '), rain);
+  assert.match(app.search('brier_score'), rain);
+  assert.doesNotMatch(app.search('brier missingword'), rain);
+  assert.equal(app.search('   '), app.search(''));
+});
+
+test('topic and completion filters both apply to search results', () => {
+  const app = openLibrary({ getItem: () => JSON.stringify({ done: { 0: true } }) });
+  const title = /Explore your first DataFrame/;
+  assert.match(app.search('DataFrame', '0', 'Completed'), title);
+  assert.doesNotMatch(app.search('DataFrame', '0', 'Unfinished'), title);
+  assert.doesNotMatch(app.search('DataFrame', '1', 'Completed'), title);
+});
