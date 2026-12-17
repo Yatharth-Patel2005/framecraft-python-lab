@@ -43,6 +43,14 @@ To check your understanding, change one input and predict the result before runn
 
 The web app uses plain HTML, CSS, and JavaScript. Python runs in a background browser worker through Pyodide 0.27.7. The app does not require Node.js, API keys, or a database.
 
+## Run or stop an exercise
+
+Choose **Run & check** to start Python. The runner looks at imports in both the starter data and your answer to decide which packages to load. Try **Score a rain forecast** for an exercise that works with the standard library.
+
+If your code gets stuck, select **Stop**. Your draft stays in the editor, and stopping does not count as a wrong answer. Fix the loop and select **Run & check** again. The next run starts a fresh Python session. Leaving the exercise or reaching the two-minute time limit also stops the worker.
+
+For long runs, the results panel shows up to 12,000 characters of printed output followed by the verdict or error. If you see `[Output truncated]`, try printing just the first few rows or a summary.
+
 ## Run locally
 
 From the repository root, start a static server.
@@ -66,10 +74,10 @@ Save the downloaded script in the repository root, edit your answer, and run it 
 
 ## Run the checks
 
-From the repository root, run the search and saved-progress tests with Node.js 20 or newer. These tests use built-in Node modules and run offline.
+From the repository root, run the search, saved-progress and exercise runner tests with Node.js 20 or newer. These tests use built-in Node modules and run offline.
 
 ```sh
-node --test tests/app.test.cjs
+node --test tests/app.test.cjs tests/runner.test.cjs
 ```
 
 To check every Python solution, install the packages in `requirements.txt` and run the following command with Node.js and Python on your path.
@@ -95,6 +103,7 @@ public/
     worker.js             Loads Python packages and evaluates submitted code
 tests/
   app.test.cjs            Search filters and browser storage behavior
+  runner.test.cjs         Run cancellation, retry behavior and output limits
   check_lessons.py        Reference solutions and exercise metadata
 .gitignore                Local files excluded from Git
 README.md                 Project overview and setup
