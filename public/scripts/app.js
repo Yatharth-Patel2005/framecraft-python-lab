@@ -1,7 +1,52 @@
 const paths={practice:'M3 7h7l2 2h9v11H3z M3 7V4h7l2 3',library:'M4 4h4v16H4z M11 4h3v16h-3z M17 5l3-1 3 15-3 1z',progress:'M4 20V12 M10 20V7 M16 20V3 M2 21h19',calendar:'M3 6h18v15H3z M7 3v6 M17 3v6 M3 11h18',code:'m8 7-5 5 5 5 m8-10 5 5-5 5 M14 4l-4 16',clock:'M12 3a9 9 0 1 0 .1 0 M12 7v5l3 2',play:'m7 4 13 8-13 8z',table:'M3 4h18v16H3z M3 9h18 M3 14h18 M9 9v11',filter:'M3 6h18 M6 12h12 M9 18h6 M8 3v6 M16 9v6 M12 15v6',nodes:'M4 12l14-7v14z M2 10h4v4H2z M16 3h4v4h-4z M16 17h4v4h-4z',chart:'M3 3v17h18 M7 15l4-5 4 2 5-7',next:'m9 6 6 6-6 6',down:'m6 9 6 6 6-6',target:'M12 3a9 9 0 1 0 .1 0 M12 7a5 5 0 1 0 .1 0 M12 11a1 1 0 1 0 .1 0',flame:'M13 2c2 6-3 8 0 11 2-1 3-4 3-5 5 5 5 13-4 14C3 21 3 15 6 10c0 3 1 4 2 4-1-5 4-7 5-12z',check:'m4 12 5 5L20 6',layers:'m2 7 10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5',bulb:'M8 16c0-3-3-3-3-7a7 7 0 1 1 14 0c0 4-3 4-3 7z M9 20h6'};
 const ic=k=>'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
 const icons=['table','filter','nodes','chart'],desc=['Read, select, filter, and group data.','Clean and prepare real-world data.','Build and train your first models.','Measure how well your model performs.'];
-const key='framecraft-v1',s=JSON.parse(localStorage.getItem(key)||'{}');for(const k of ['done','draft','weak','days','hints','tried'])s[k]??={};const save=()=>localStorage.setItem(key,JSON.stringify(s));const app=document.querySelector('#app');const ids=lessons.map((_,i)=>i),total=()=>Object.keys(s.done).length,next=()=>ids.find(i=>!s.done[i])??0,group=t=>ids.filter(i=>track(i)===t),dateKey=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-');
+const key = 'framecraft-v1';
+const app = document.querySelector('#app');
+let sessionOnly = false;
+
+function useSessionOnly() {
+  if (sessionOnly) return;
+  sessionOnly = true;
+  const notice = document.createElement('p');
+  notice.className = 'bar';
+  notice.setAttribute('role', 'status');
+  notice.textContent = 'Browser storage is unavailable. New progress will be lost on reload. Download your code before leaving.';
+  app.before(notice);
+}
+
+function loadProgress() {
+  const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+  const fields = ['done', 'draft', 'weak', 'days', 'hints', 'tried'];
+  const progress = Object.fromEntries(fields.map(field => [field, {}]));
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw === null) return progress;
+    const saved = JSON.parse(raw);
+    if (!isRecord(saved)) throw new TypeError('Invalid progress data');
+    for (const field of fields) {
+      if (!(field in saved)) continue;
+      if (isRecord(saved[field])) progress[field] = saved[field];
+      else useSessionOnly();
+    }
+  } catch {
+    // Preserve unreadable data rather than replacing it with an empty session.
+    useSessionOnly();
+  }
+  return progress;
+}
+
+const s = loadProgress();
+function save() {
+  if (sessionOnly) return;
+  try {
+    localStorage.setItem(key, JSON.stringify(s));
+  } catch {
+    useSessionOnly();
+  }
+}
+
+const ids=lessons.map((_,i)=>i),total=()=>Object.keys(s.done).length,next=()=>ids.find(i=>!s.done[i])??0,group=t=>ids.filter(i=>track(i)===t),dateKey=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-');
 function streak(){let d=new Date(),n=0;if(!s.days[dateKey(d)])d.setDate(d.getDate()-1);while(s.days[dateKey(d)]){n++;d.setDate(d.getDate()-1)}return n}
 const tile=t=>'<span class="tile t'+t+'">'+ic(icons[t])+'</span>',badge=i=>'<span class="badge">'+level(i)+'</span>',link=(i,txt,cls='btn')=>'<a class="'+cls+'" href="#exercise/'+i+'">'+txt+'</a>';
 const mono=(n)=>String(n).padStart(2,'0');
