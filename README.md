@@ -19,7 +19,9 @@ Practice data science with 47 short Python exercises. Start by inspecting a stud
 
 Exercises 20–47 continue the model evaluation track. Choose a starting point below.
 
-Each challenge includes starter data, two hints, an editor, and a step-by-step solution you can reveal after writing an attempt. Run your code to check the answer. The dashboard tracks completed exercises, difficulty, streaks, and topics to revisit. Drafts and progress stay in the current browser for that site address.
+Each challenge includes starter data, two hints, an editor, and a step-by-step solution you can reveal after writing an attempt. Run your code to check the answer. The dashboard tracks completed exercises, difficulty, streaks, and topics to revisit. Drafts and progress stay in the current browser for that site address. If Framecraft cannot read or save progress, it shows a warning and keeps your new work in memory. Use **Download .py** before reloading or closing the tab.
+
+In the exercise library, try searching for `rain Brier` to find **Score a rain forecast**. Each word can appear in the title, topic, concept, or task. Select **Unfinished** to narrow the matches to exercises you still need to complete.
 
 ### Choose a model evaluation challenge
 
@@ -62,9 +64,15 @@ py -3.12 -m venv .venv
 
 Save the downloaded script in the repository root, edit your answer, and run it with the same interpreter. For the first exercise, use `.\.venv\Scripts\python exercise-1.py`. On macOS or Linux, create the environment with `python3 -m venv .venv` and use `.venv/bin/python` for installation and execution. Local script runs are independent of the browser progress tracker.
 
-## Check the exercise library
+## Run the checks
 
-With Node.js, Python and the packages in `requirements.txt` installed, run this from the repository root.
+From the repository root, run the search and saved-progress tests with Node.js 20 or newer. These tests use built-in Node modules and run offline.
+
+```sh
+node --test tests/app.test.cjs
+```
+
+To check every Python solution, install the packages in `requirements.txt` and run the following command with Node.js and Python on your path.
 
 ```sh
 python tests/check_lessons.py
@@ -85,6 +93,9 @@ public/
     lessons.js            Datasets, challenges, hints, solutions, and checks
   workers/
     worker.js             Loads Python packages and evaluates submitted code
+tests/
+  app.test.cjs            Search filters and browser storage behavior
+  check_lessons.py        Reference solutions and exercise metadata
 .gitignore                Local files excluded from Git
 README.md                 Project overview and setup
 requirements.txt          Python packages for downloaded exercises
