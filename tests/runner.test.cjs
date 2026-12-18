@@ -104,3 +104,21 @@ test('the worker scans learner imports and bounds output without losing the verd
   assert.equal(response.ok, false);
   assert.equal(response.msg, 'step 1\nError: bad input');
 });
+
+test('a package download failure allows a clean retry without penalizing the learner', () => {
+  const { run, workers, state, output, timers, editor } = openExercise();
+  run.onclick();
+  workers[0].onmessage({ data: { error: true, msg: 'Python could not load.' } });
+
+  assert.equal(output.textContent, 'Python could not load.');
+  assert.equal(workers[0].terminated, true);
+  assert.equal(timers.size, 0);
+  assert.equal(state.done[0], undefined);
+  assert.equal(state.weak[0], undefined);
+
+  run.onclick();
+  assert.equal(workers[1].data.code, editor.value);
+  workers[1].onmessage({ data: { ok: true, msg: 'Correct!' } });
+  assert.equal(state.done[0], true);
+  assert.equal(timers.size, 0);
+});
