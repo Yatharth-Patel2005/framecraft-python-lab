@@ -58,6 +58,9 @@ function weak(){const a=ids.filter(i=>s.weak[i]);return '<section class="card pa
 function item(i){return link(i,ic(s.done[i]?'check':'code')+'<span>'+lessons[i][0]+'</span><span class="minor">'+level(i)+'</span>','item')}
 function dashboard(){const i=next();app.innerHTML='<div class="head"><div><h1>Practice dashboard</h1><p>Your daily Python practice, one exercise at a time.</p></div>'+date+'</div><div class="grid"><div class="column"><section class="hero">'+art()+'<div class="kicker">'+ic('code')+'Daily exercise</div><h2>'+lessons[i][0]+'</h2><p>'+(i===0?'Get hands-on with pandas and take a first look at a student dataset.':lessons[i][2])+'</p><div class="meta">'+badge(i)+'<span>'+tracks[track(i)]+'</span></div>'+link(i,ic('play')+(total()===lessons.length?'Revisit exercise':s.draft[i]?'Resume exercise':'Start exercise'))+'</section><section class="card"><div class="pathHead"><h2>Your learning path</h2><p class="sub">Four topics, from data exploration to model evaluation.</p></div>'+tracks.map((t,j)=>'<button class="row" aria-expanded="false" onclick="expandTrack(this,'+j+')">'+tile(j)+'<span><strong>'+t+'</strong><small>'+desc[j]+'</small></span><span class="tail">'+group(j).filter(i=>s.done[i]).length+'/'+group(j).length+ic('down')+'</span></button><div hidden class="smallList">'+group(j).map(item).join('')+'</div>').join('')+'</section></div><div class="column">'+summary()+weak()+'</div></div>'}
 function expandTrack(b){b.nextElementSibling.hidden=!b.nextElementSibling.hidden;b.setAttribute('aria-expanded',!b.nextElementSibling.hidden)}
+// Keep the search in this tab while navigating, without storing it in saved progress.
+let libraryFilters = { query: '', topic: '', status: 'All exercises' };
+
 function library() {
   app.innerHTML = '<div class="head"><div><h1>Exercise library</h1><p>Find a challenge or revisit a previous problem.</p></div></div>' +
     '<div class="filters"><input id="q" type="search" aria-label="Search exercises" placeholder="Search by #number or keyword">' +
@@ -70,11 +73,15 @@ function library() {
   const topic = document.querySelector('#topic');
   const status = document.querySelector('#status');
   const list = document.querySelector('#list');
+  query.value = libraryFilters.query;
+  topic.value = libraryFilters.topic;
+  status.value = libraryFilters.status;
   const entries = lessons.map(([title, concept, task], i) =>
     [title, concept, task, tracks[track(i)]].join(' ').toLowerCase()
   );
 
   function filter() {
+    libraryFilters = { query: query.value, topic: topic.value, status: status.value };
     const terms = query.value.toLowerCase().split(/\s+/).filter(Boolean);
     const matches = ids.filter(i => {
       if (topic.value !== '' && track(i) !== Number(topic.value)) return false;
@@ -91,6 +98,14 @@ function library() {
     list.innerHTML = matches.map(item).join('') || '<p class="pad">No matching exercises.</p>';
   }
 
+  query.onkeydown = event => {
+    if (event.key !== 'Escape' || event.isComposing) return;
+    event.preventDefault();
+    query.value = '';
+    topic.value = '';
+    status.value = 'All exercises';
+    filter();
+  };
   document.querySelector('.filters').oninput = filter;
   filter();
 }
