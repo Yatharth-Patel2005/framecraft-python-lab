@@ -122,3 +122,20 @@ test('a package download failure allows a clean retry without penalizing the lea
   assert.equal(state.done[0], true);
   assert.equal(timers.size, 0);
 });
+
+test('downloaded answers keep the check when Python optimizations are enabled', () => {
+  const { page, editor } = openExercise();
+  page.answer = editor.value;
+  const script = vm.runInContext('exerciseScript(0, answer)', page);
+  assert.ok(script.includes(editor.value));
+  assert.ok(script.includes('import pandas as pd'));
+  const check = vm.runInContext('lessons[0][7]', page);
+  assert.ok(script.endsWith('if not (' + check + '):\n    raise SystemExit("Try again")\nprint("Correct!")\n'));
+});
+
+test('an empty download prompts for an answer before checking it', () => {
+  const { page } = openExercise();
+  const script = vm.runInContext('exerciseScript(0, "  ")', page);
+  const prompt = script.indexOf('raise SystemExit("Add your answer');
+  assert.ok(prompt >= 0 && prompt < script.indexOf('if not ('));
+});
