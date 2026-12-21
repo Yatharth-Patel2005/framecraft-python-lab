@@ -90,3 +90,27 @@ test('topic and completion filters both apply to search results', () => {
   assert.doesNotMatch(app.search('DataFrame', '0', 'Unfinished'), title);
   assert.doesNotMatch(app.search('DataFrame', '1', 'Completed'), title);
 });
+
+test('in progress only includes unfinished exercises with nonblank drafts', () => {
+  const app = openLibrary({ getItem: () => JSON.stringify({
+    draft: { 0: 'result = df', 1: '  ', 2: 'done', 3: 42 }, done: { 2: true }
+  }) });
+  const matches = app.search('', '', 'In progress');
+  assert.deepEqual(matches.match(/#exercise\/\d+/g), ['#exercise/0']);
+  assert.match(app.search('', '1', 'In progress'), /No matching exercises/);
+});
+
+test('review matches flagged exercises and respects keyword filters', () => {
+  const app = openLibrary({ getItem: () => JSON.stringify({ weak: { 0: true, 1: false } }) });
+  assert.match(app.search('DataFrame', '', 'Needs review'), /#exercise\/0"/);
+  assert.match(app.search('Select a column', '', 'Needs review'), /No matching exercises/);
+});
+
+test('exercise numbers are one-based, exact and compatible with text search', () => {
+  const app = openLibrary({ getItem: () => null });
+  assert.deepEqual(app.search('#1').match(/#exercise\/\d+/g), ['#exercise/0']);
+  assert.match(app.search('rain #019'), /Score a rain forecast/);
+  assert.match(app.search('#19 DataFrame'), /No matching exercises/);
+  assert.match(app.search('#0'), /No matching exercises/);
+  assert.match(app.search('#9999'), /No matching exercises/);
+});
