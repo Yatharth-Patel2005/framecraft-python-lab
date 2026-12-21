@@ -28,6 +28,7 @@ function openLibrary(storage) {
   for (const script of scripts) script.runInContext(page);
   return {
     notices,
+    elements,
     run: code => vm.runInContext(code, page),
     search(query, topic = '', status = 'All exercises') {
       elements['#q'].value = query;
@@ -113,4 +114,35 @@ test('exercise numbers are one-based, exact and compatible with text search', ()
   assert.match(app.search('#19 DataFrame'), /No matching exercises/);
   assert.match(app.search('#0'), /No matching exercises/);
   assert.match(app.search('#9999'), /No matching exercises/);
+});
+
+test('returning to the library restores filters and rechecks completion', () => {
+  const app = openLibrary({ getItem: () => null });
+  assert.match(app.search('#1', '0', 'Unfinished'), /Explore your first DataFrame/);
+  app.run('s.done[0] = true');
+  const el = app.elements;
+  el['#q'] = { value: '' };
+  el['#topic'] = { value: '' };
+  el['#status'] = { value: 'All exercises' };
+  app.run('library()');
+  assert.equal(el['#q'].value, '#1');
+  assert.equal(el['#topic'].value, '0');
+  assert.equal(el['#status'].value, 'Unfinished');
+  assert.match(el['#list'].innerHTML, /No matching exercises/);
+});
+
+test('Escape resets all library filters unless text composition is active', () => {
+  const app = openLibrary({ getItem: () => null });
+  const all = app.search('');
+  app.search('#1', '0', 'Completed');
+  const el = app.elements;
+  const query = el['#q'];
+  query.onkeydown({ key: 'Escape', isComposing: true });
+  assert.equal(query.value, '#1');
+  let prevented = false;
+  query.onkeydown({ key: 'Escape', preventDefault() { prevented = true; } });
+  assert.ok(prevented);
+  assert.equal(el['#list'].innerHTML, all);
+  app.run('library()');
+  assert.equal(el['#list'].innerHTML, all);
 });
