@@ -60,7 +60,7 @@ function dashboard(){const i=next();app.innerHTML='<div class="head"><div><h1>Pr
 function expandTrack(b){b.nextElementSibling.hidden=!b.nextElementSibling.hidden;b.setAttribute('aria-expanded',!b.nextElementSibling.hidden)}
 function library() {
   app.innerHTML = '<div class="head"><div><h1>Exercise library</h1><p>Find a challenge or revisit a previous problem.</p></div></div>' +
-    '<div class="filters"><input id="q" type="search" aria-label="Search exercises" placeholder="Search titles, topics or tasks">' +
+    '<div class="filters"><input id="q" type="search" aria-label="Search exercises" placeholder="Search by #number or keyword">' +
     '<select id="topic" aria-label="Filter topic"><option value="">All topics</option>' +
     tracks.map((t, j) => '<option value="' + j + '">' + t + '</option>').join('') + '</select>' +
     '<select id="status" aria-label="Filter practice status"><option>All exercises</option><option>Completed</option><option>Unfinished</option><option>In progress</option><option>Needs review</option></select></div>' +
@@ -83,7 +83,10 @@ function library() {
       if (status.value === 'In progress' &&
           (s.done[i] || typeof s.draft[i] !== 'string' || !s.draft[i].trim())) return false;
       if (status.value === 'Needs review' && !s.weak[i]) return false;
-      return terms.every(term => entries[i].includes(term));
+      return terms.every(term => {
+        if (/^#\d+$/.test(term)) return Number(term.slice(1)) === i + 1;
+        return entries[i].includes(term);
+      });
     });
     list.innerHTML = matches.map(item).join('') || '<p class="pad">No matching exercises.</p>';
   }
