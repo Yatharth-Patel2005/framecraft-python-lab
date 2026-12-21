@@ -63,7 +63,7 @@ function library() {
     '<div class="filters"><input id="q" type="search" aria-label="Search exercises" placeholder="Search titles, topics or tasks">' +
     '<select id="topic" aria-label="Filter topic"><option value="">All topics</option>' +
     tracks.map((t, j) => '<option value="' + j + '">' + t + '</option>').join('') + '</select>' +
-    '<select id="status" aria-label="Filter completion"><option>All exercises</option><option>Completed</option><option>Unfinished</option></select></div>' +
+    '<select id="status" aria-label="Filter practice status"><option>All exercises</option><option>Completed</option><option>Unfinished</option><option>In progress</option><option>Needs review</option></select></div>' +
     '<div class="card" id="list"></div>';
 
   const query = document.querySelector('#q');
@@ -80,6 +80,9 @@ function library() {
       if (topic.value !== '' && track(i) !== Number(topic.value)) return false;
       if (status.value === 'Completed' && !s.done[i]) return false;
       if (status.value === 'Unfinished' && s.done[i]) return false;
+      if (status.value === 'In progress' &&
+          (s.done[i] || typeof s.draft[i] !== 'string' || !s.draft[i].trim())) return false;
+      if (status.value === 'Needs review' && !s.weak[i]) return false;
       return terms.every(term => entries[i].includes(term));
     });
     list.innerHTML = matches.map(item).join('') || '<p class="pad">No matching exercises.</p>';
