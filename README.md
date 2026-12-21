@@ -39,6 +39,12 @@ Use the status filter to pick up where you left off. You can combine it with a t
 
 To check your understanding, change one input and predict the result before running the function. For example, a sensor that never raises an alert misses every actual fault. If there are no faults at all, recall is undefined and the exercise expects `None`.
 
+### Resume a filtered practice session
+
+Choose **Unfinished**, select a topic, and open an exercise. When you return to **Exercise library**, your search, topic and status are still selected. The list updates as you practice, so an exercise you just completed disappears from **Unfinished**.
+
+To see every exercise again, click the search box and press **Esc**. Reloading the page also clears the filters. Your saved progress stays separate.
+
 ## Prerequisites
 
 | Goal | What you need |
