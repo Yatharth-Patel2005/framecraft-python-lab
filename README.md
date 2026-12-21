@@ -21,7 +21,13 @@ Exercises 20–47 continue the model evaluation track. Choose a starting point b
 
 Each challenge includes starter data, two hints, an editor, and a step-by-step solution you can reveal after writing an attempt. Run your code to check the answer. The dashboard tracks completed exercises, difficulty, streaks, and topics to revisit. Drafts and progress stay in the current browser for that site address. If Framecraft cannot read or save progress, it shows a warning and keeps your new work in memory. Use **Download .py** before reloading or closing the tab.
 
-In the exercise library, try searching for `rain Brier` to find **Score a rain forecast**. Each word can appear in the title, topic, concept, or task. Select **Unfinished** to narrow the matches to exercises you still need to complete.
+In the exercise library, try searching for `rain Brier` to find **Score a rain forecast**. Each word can appear in the title, topic, concept, or task. Type `#19` to open the search results for exercise 19, or combine the number with a keyword such as `#19 rain`. The number matches the exercise shown in the editor and the downloaded filename.
+
+Use the status filter to pick up where you left off. You can combine it with a topic and search terms.
+
+- **In progress** shows unfinished exercises where you have written a draft. Blank drafts are excluded.
+- **Needs review** shows the exercises on your Weak topics list. A successful run clears the flag.
+- **Unfinished** includes both drafts and exercises you have yet to start.
 
 ### Choose a model evaluation challenge
 
