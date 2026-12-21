@@ -84,6 +84,12 @@ py -3.12 -m venv .venv
 
 Save the downloaded script in the repository root, edit your answer, and run it with the same interpreter. For the first exercise, use `.\.venv\Scripts\python exercise-1.py`. On macOS or Linux, create the environment with `python3 -m venv .venv` and use `.venv/bin/python` for installation and execution. Local script runs are independent of the browser progress tracker.
 
+### Understand the downloaded result
+
+- **Add your answer before running this exercise.** Find `# Write your answer here` and replace that comment and the following `raise SystemExit(...)` line with your Python code.
+- **Try again** means the code ran but the answer failed the exercise check. The script exits with a nonzero status so a batch run can detect the failure.
+- **Correct!** means the answer passed. The check also runs with `python -O`.
+
 ## Run the checks
 
 From the repository root, run the search, saved-progress and exercise runner tests with Node.js 20 or newer. These tests use built-in Node modules and run offline.
