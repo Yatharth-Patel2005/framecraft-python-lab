@@ -157,3 +157,17 @@ test('progress counts only completed exercises still in the library', () => {
   assert.equal(app.run('total()'), app.run('lessons.length'));
   assert.match(app.run('summary()'), /<b>100%<\/b>/);
 });
+
+test('data validation exercises have their own topic without moving existing exercise IDs', () => {
+  const app = openLibrary({ getItem: () => null });
+  assert.equal(app.run('tracks[4]'), 'Data validation');
+  assert.equal(app.run('track(46)'), 3);
+  assert.equal(app.run('track(47)'), 4);
+  assert.equal(app.run('ids.slice(0, 47).every(i => track(i) < 4)'), true);
+  assert.equal(app.run('ids.slice(47).every(i => track(i) === 4)'), true);
+  assert.match(app.search('#48', '4'), /Detect overlapping train and test rows/);
+  assert.match(app.search('#48', '3'), /No matching exercises/);
+  assert.match(app.search('#47', '4'), /No matching exercises/);
+  assert.doesNotMatch(app.run('tile(4)'), /undefined/);
+  assert.ok(app.run('desc[4]'));
+});

@@ -1,4 +1,4 @@
-const tracks=['Pandas fundamentals','Data preprocessing','Model training','Model evaluation'];
+const tracks=['Pandas fundamentals','Data preprocessing','Model training','Model evaluation','Data validation'];
 const data="import pandas as pd\n\ndf = pd.DataFrame({\n    'student': ['Asha', 'Dev', 'Ira', 'Jay', 'Mira', 'Ravi'],\n    'hours': [2, 4, 3, 6, 5, 7],\n    'score': [48, 65, None, 82, 76, 91],\n    'branch': ['IT', 'CS', 'IT', 'CS', 'IT', 'CS']\n})";
 const model="from sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import train_test_split\n\nX = [[1], [2], [3], [4], [5], [6], [7], [8]]\ny = [42, 50, 55, 63, 70, 74, 82, 90]\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.25, random_state=42\n)";
 const lessons=[
@@ -378,8 +378,118 @@ const lessons=[
   "The lists share book 2.|Together they contain three distinct titles, giving 1/3.",
   "isclose(jaccard([[1,2,2],[2,3]]), 1/3, abs_tol=1e-9) and isclose(jaccard([[3,1],[1,3]]), 1, abs_tol=1e-9) and isclose(jaccard([[],[4]]), 0, abs_tol=1e-9) and jaccard([[],[]]) is None",
   "from math import isclose\n\nrows = [[1,2,2],[2,3]]"
+],
+[
+  "Detect overlapping train and test rows",
+  "A held-out test score can be misleading when the same record also appeared during training.",
+  "Write overlapping_ids(train_ids, test_ids). Return a sorted list of distinct record IDs shared by both splits.",
+  "A set removes repeated record IDs.",
+  "Use the intersection of the two sets before sorting.",
+  "def overlapping_ids(train_ids, test_ids):\n    return sorted(set(train_ids) & set(test_ids))",
+  "Convert both lists to sets.|Find their intersection.|Sort the shared IDs to make the report reproducible.",
+  "overlapping_ids([4,1,4,2],[3,2,4,4]) == [2,4] and overlapping_ids([1,2],[3]) == [] and overlapping_ids([], [1]) == [] and overlapping_ids(['b','a'], ['a','b','a']) == ['a','b']",
+  "train_ids = [4,1,4,2]\ntest_ids = [3,2,4,4]"
+],
+[
+  "Detect group leakage",
+  "Different rows can represent the same person. A model evaluated on unseen patients must not learn from other visits by those patients.",
+  "Write leaked_groups(train, test). The inputs contain (record_id, patient_id) pairs. Return the sorted unique patient IDs found in both splits.",
+  "Use the second value in each pair, ignoring the record ID.",
+  "Compare sets of patient IDs rather than rows.",
+  "def leaked_groups(train, test):\n    train_people = {patient for _, patient in train}\n    test_people = {patient for _, patient in test}\n    return sorted(train_people & test_people)",
+  "Extract patient IDs from each split.|Intersect their sets.|Report patients with records on both sides, even when visit IDs differ.",
+  "leaked_groups([(1,'p1'),(2,'p2'),(3,'p1')], [(4,'p2'),(5,'p3')]) == ['p2'] and leaked_groups([(1,'p1')], [(1,'p2')]) == [] and leaked_groups([], [(9,'p1')]) == [] and leaked_groups([(1,'a'),(2,'b')], [(3,'b'),(4,'a')]) == ['a','b']",
+  "train = [(1,'p1'),(2,'p2'),(3,'p1')]\ntest = [(4,'p2'),(5,'p3')]"
+],
+[
+  "Validate a chronological split",
+  "Forecasting models must train on observations from before the evaluation period. Shuffling time-dependent data can expose future information.",
+  "Write chronological(train_days, test_days). Inputs contain integer day indexes in any order. Return True only if both splits are nonempty and every training day is strictly earlier than every test day.",
+  "The latest training day matters most.",
+  "Compare max(train_days) against min(test_days) with strict inequality.",
+  "def chronological(train_days, test_days):\n    return bool(train_days and test_days and max(train_days) < min(test_days))",
+  "Reject an empty split.|Find the latest training day and earliest test day.|Require the training period to end strictly before the test period begins.",
+  "chronological([3,1,2],[7,4,5]) is True and chronological([2,6],[4,7]) is False and chronological([1,4],[4,5]) is False and chronological([], [4]) is False and chronological([1], []) is False",
+  "train_days = [3,1,2]\ntest_days = [7,4,5]"
+],
+[
+  "Measure missing-data drift",
+  "A sensor that was usually present in training may be absent much more often in production. Compare missing-value proportions so differently sized datasets remain comparable.",
+  "Write missing_drift(train, live). Each list contains numbers or None for missing. Return the live missing proportion minus the training missing proportion. Return None if either list is empty.",
+  "Count values using value is None, because zero is a valid reading.",
+  "Divide each missing count by its own number of readings before subtracting.",
+  "def missing_drift(train, live):\n    if not train or not live:\n        return None\n    def rate(values):\n        return sum(v is None for v in values) / len(values)\n    return rate(live) - rate(train)",
+  "Compute each list's missing proportion.|Subtract training from live.|A positive value indicates that more readings are missing in production.",
+  "isclose(missing_drift([5,None,4,0],[None,None,3,0]), .25, abs_tol=1e-9) and isclose(missing_drift([None,None],[0,1]), -1, abs_tol=1e-9) and isclose(missing_drift([0,0],[1]), 0, abs_tol=1e-9) and missing_drift([], [None]) is None and missing_drift([0],[]) is None",
+  "from math import isclose\n\ntrain = [5,None,4,0]\nlive = [None,None,3,0]"
+],
+[
+  "Audit unseen production categories",
+  "A categorical encoder fitted during training may encounter a new category when deployed. Measuring the affected rows helps decide how to handle unknown values.",
+  "Write unseen_rate(train, live). Return the fraction of live category values absent from training, counting repeated live values separately. Return None for an empty live list. If training is empty and live has values, all live categories are unseen.",
+  "Build a set of known categories from the training list.",
+  "Count each live entry whose category is absent from that set.",
+  "def unseen_rate(train, live):\n    if not live:\n        return None\n    known = set(train)\n    return sum(value not in known for value in live) / len(live)",
+  "Build a set of training categories.|Count every unknown occurrence in live data.|Divide by live row count.",
+  "isclose(unseen_rate(['A','B'],['C','B','C','A']), .5, abs_tol=1e-9) and isclose(unseen_rate(['A'],['A','A']), 0, abs_tol=1e-9) and unseen_rate([],['new']) == 1 and unseen_rate(['A'],[]) is None",
+  "from math import isclose\n\ntrain = ['A','B']\nlive = ['C','B','C','A']"
+],
+[
+  "Find conflicting labels",
+  "Duplicate records with different target labels can reveal labeling errors. Repeating the same label alone is not a conflict.",
+  "Write conflicting_ids(rows). Each tuple is (sample_id, label). Return the sorted list of IDs with at least two distinct labels.",
+  "Create a dictionary mapping sample IDs to sets of labels.",
+  "Select only entries whose set contains more than one label.",
+  "def conflicting_ids(rows):\n    labels = {}\n    for sample, target in rows:\n        labels.setdefault(sample, set()).add(target)\n    return sorted(sample for sample, values in labels.items() if len(values) > 1)",
+  "Collect distinct labels for each ID.|Repeated identical labels leave the set size unchanged.|Sort IDs with more than one distinct label.",
+  "conflicting_ids([(3,0),(2,1),(3,1),(2,1),(1,0)]) == [3] and conflicting_ids([(2,0),(2,0)]) == [] and conflicting_ids([]) == [] and conflicting_ids([(4,'a'),(1,'z'),(4,'b'),(1,'x')]) == [1,4]",
+  "rows = [(3,0),(2,1),(3,1),(2,1),(1,0)]"
+],
+[
+  "Measure a label balance shift",
+  "Even when train and test sets do not overlap, overall class proportions can change. Measuring positive-class share reveals a shift in the label distribution.",
+  "Write positive_shift(train, test) for nonempty lists of binary labels (0 or 1). Return the absolute difference between their positive proportions. Return None if either list is empty.",
+  "The fraction of ones in a binary list is sum(labels) / len(labels).",
+  "Take the absolute value of the difference so either direction of shift is measured.",
+  "def positive_shift(train, test):\n    if not train or not test:\n        return None\n    return abs(sum(train)/len(train) - sum(test)/len(test))",
+  "Compute the positive fraction for each split.|Subtract the fractions.|Take the absolute value to measure the shift magnitude.",
+  "isclose(positive_shift([1,1,0,0],[1,0,0,0]), .25, abs_tol=1e-9) and isclose(positive_shift([1,0],[0,0,1,1]), 0, abs_tol=1e-9) and positive_shift([1],[0]) == 1 and positive_shift([0],[1]) == 1 and positive_shift([], [1]) is None and positive_shift([0], []) is None",
+  "from math import isclose\n\ntrain = [1,1,0,0]\ntest = [1,0,0,0]"
+],
+[
+  "Find incomplete validation predictions",
+  "Cross-validation should usually produce one out-of-fold prediction per sample. Missing or repeated IDs can make later performance metrics unreliable.",
+  "Write audit_folds(expected, folds). expected contains unique integer sample IDs. folds is a list of lists of sample IDs predicted in each validation fold. Return a tuple of three sorted lists: expected IDs never predicted, expected IDs predicted more than once, and unexpected IDs appearing in any fold.",
+  "Collect all predicted IDs and their occurrence counts.",
+  "Use set differences for missing and unexpected IDs, and the counts for duplicates.",
+  "def audit_folds(expected, folds):\n    from collections import Counter\n    counts = Counter(sample for fold in folds for sample in fold)\n    wanted = set(expected)\n    seen = set(counts)\n    return (sorted(wanted-seen), sorted(i for i in wanted if counts[i] > 1), sorted(seen-wanted))",
+  "Count occurrences across all folds.|Find expected IDs absent from the counts, then those occurring more than once.|Find IDs outside the expected set and sort each report.",
+  "audit_folds([1,2,3,4],[[1,2],[2,5]]) == ([3,4],[2],[5]) and audit_folds([1,2],[[1],[2]]) == ([],[],[]) and audit_folds([2,1],[]) == ([1,2],[],[]) and audit_folds([],[[9,9]]) == ([],[],[9]) and audit_folds([1],[[1,1]]) == ([],[1],[])",
+  "expected = [1,2,3,4]\nfolds = [[1,2],[2,5]]"
+],
+[
+  "Measure cross-validation score spread",
+  "Two models with the same average cross-validation score can have different consistency across folds. The population standard deviation measures the spread of the observed fold scores.",
+  "Write fold_spread(scores). Return the population standard deviation of the fold scores, dividing squared deviations by the number of scores. Return None for an empty list. One score has spread zero.",
+  "Find the arithmetic mean of the fold scores.",
+  "Average the squared distances from the mean and take the square root.",
+  "def fold_spread(scores):\n    if not scores:\n        return None\n    average = sum(scores) / len(scores)\n    return (sum((score-average)**2 for score in scores)/len(scores))**0.5",
+  "Compute the mean fold score.|Measure each squared distance from that mean.|Divide their sum by the number of folds and take the square root.",
+  "isclose(fold_spread([0.6,0.8]), .1, abs_tol=1e-9) and isclose(fold_spread([.7,.7,.7]), 0, abs_tol=1e-9) and isclose(fold_spread([.4,.6,.8]), (.08/3)**.5, abs_tol=1e-9) and fold_spread([.9]) == 0 and fold_spread([]) is None",
+  "from math import isclose\n\nscores = [.6,.8]"
+],
+[
+  "Compare models on matched folds",
+  "Using the same validation folds for two models makes their score differences easier to interpret. A win count reveals whether a better mean comes from one unusual fold.",
+  "Write fold_results(baseline, candidate). Both lists contain accuracy scores for the same folds in the same order and have equal length. Return a tuple (wins, ties, losses) for the candidate using exact comparisons. Empty lists return (0,0,0).",
+  "Pair scores using zip.",
+  "Count cases where the candidate is greater, equal or smaller than the baseline.",
+  "def fold_results(baseline, candidate):\n    wins = ties = losses = 0\n    for old, new in zip(baseline, candidate):\n        if new > old:\n            wins += 1\n        elif new == old:\n            ties += 1\n        else:\n            losses += 1\n    return wins, ties, losses",
+  "Pair baseline and candidate scores for the same fold.|Count each higher, equal or lower candidate score exactly once.|Return the three counts in win, tie, loss order. The counts sum to the number of folds.",
+  "fold_results([.6,.8,.6],[.7,.8,.5]) == (1,1,1) and fold_results([.5,.5],[.6,.7]) == (2,0,0) and fold_results([.8,.9],[.1,.2]) == (0,0,2) and fold_results([.3],[.3]) == (0,1,0) and fold_results([],[]) == (0,0,0)",
+  "baseline = [.6,.8,.6]\ncandidate = [.7,.8,.5]"
 ]
 ];
-const track=i=>i<4?0:i<7?1:i<10?2:3;
+const track=i=>i<4?0:i<7?1:i<10?2:i<47?3:4;
 const level=i=>i<5?'Beginner':i<10?'Intermediate':'Advanced';
 const starter=i=>lessons[i][8] ?? (i<7?data:i===7?model.split('\nX_train,')[0]:model+(i>=9?'\nreg = LinearRegression().fit(X_train, y_train)':'')+(i>=9?'\nimport numpy as np':'')+(i>=10?'\npredictions = reg.predict(X_test)':''));
