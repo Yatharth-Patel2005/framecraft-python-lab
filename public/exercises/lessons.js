@@ -433,6 +433,17 @@ const lessons=[
   "Build a set of training categories.|Count every unknown occurrence in live data.|Divide by live row count.",
   "isclose(unseen_rate(['A','B'],['C','B','C','A']), .5, abs_tol=1e-9) and isclose(unseen_rate(['A'],['A','A']), 0, abs_tol=1e-9) and unseen_rate([],['new']) == 1 and unseen_rate(['A'],[]) is None",
   "from math import isclose\n\ntrain = ['A','B']\nlive = ['C','B','C','A']"
+],
+[
+  "Find conflicting labels",
+  "Duplicate records with different target labels can reveal labeling errors. Repeating the same label alone is not a conflict.",
+  "Write conflicting_ids(rows). Each tuple is (sample_id, label). Return the sorted list of IDs with at least two distinct labels.",
+  "Create a dictionary mapping sample IDs to sets of labels.",
+  "Select only entries whose set contains more than one label.",
+  "def conflicting_ids(rows):\n    labels = {}\n    for sample, target in rows:\n        labels.setdefault(sample, set()).add(target)\n    return sorted(sample for sample, values in labels.items() if len(values) > 1)",
+  "Collect distinct labels for each ID.|Repeated identical labels leave the set size unchanged.|Sort IDs with more than one distinct label.",
+  "conflicting_ids([(3,0),(2,1),(3,1),(2,1),(1,0)]) == [3] and conflicting_ids([(2,0),(2,0)]) == [] and conflicting_ids([]) == [] and conflicting_ids([(4,'a'),(1,'z'),(4,'b'),(1,'x')]) == [1,4]",
+  "rows = [(3,0),(2,1),(3,1),(2,1),(1,0)]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:i<47?3:4;
