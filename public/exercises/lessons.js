@@ -400,6 +400,17 @@ const lessons=[
   "Extract patient IDs from each split.|Intersect their sets.|Report patients with records on both sides, even when visit IDs differ.",
   "leaked_groups([(1,'p1'),(2,'p2'),(3,'p1')], [(4,'p2'),(5,'p3')]) == ['p2'] and leaked_groups([(1,'p1')], [(1,'p2')]) == [] and leaked_groups([], [(9,'p1')]) == [] and leaked_groups([(1,'a'),(2,'b')], [(3,'b'),(4,'a')]) == ['a','b']",
   "train = [(1,'p1'),(2,'p2'),(3,'p1')]\ntest = [(4,'p2'),(5,'p3')]"
+],
+[
+  "Validate a chronological split",
+  "Forecasting models must train on observations from before the evaluation period. Shuffling time-dependent data can expose future information.",
+  "Write chronological(train_days, test_days). Inputs contain integer day indexes in any order. Return True only if both splits are nonempty and every training day is strictly earlier than every test day.",
+  "The latest training day matters most.",
+  "Compare max(train_days) against min(test_days) with strict inequality.",
+  "def chronological(train_days, test_days):\n    return bool(train_days and test_days and max(train_days) < min(test_days))",
+  "Reject an empty split.|Find the latest training day and earliest test day.|Require the training period to end strictly before the test period begins.",
+  "chronological([3,1,2],[7,4,5]) is True and chronological([2,6],[4,7]) is False and chronological([1,4],[4,5]) is False and chronological([], [4]) is False and chronological([1], []) is False",
+  "train_days = [3,1,2]\ntest_days = [7,4,5]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:i<47?3:4;

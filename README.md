@@ -2,7 +2,7 @@
 
 [Practice in Framecraft](https://framecraft-python-lab.vercel.app/) · Open the exercise library and try model evaluation. Compare the largest individual error with the average error to see what a summary can hide.
 
-Practice data science with 49 short Python exercises. Start by inspecting a student dataset with pandas, then clean the data, train a regression model, and compare its predictions with a baseline. Later exercises cover alert precision, accuracy across shifts, and how far a reader must look for a useful library search result.
+Practice data science with 50 short Python exercises. Start by inspecting a student dataset with pandas, then clean the data, train a regression model, and compare its predictions with a baseline. Later exercises cover alert precision, accuracy across shifts, and how far a reader must look for a useful library search result.
 
 [![Framecraft Python practice](https://github.com/user-attachments/assets/8796afe0-bd44-41a9-b0be-be6f8c9c02a2)](https://framecraft-python-lab.vercel.app/)
 
@@ -16,7 +16,7 @@ Practice data science with 49 short Python exercises. Start by inspecting a stud
 | Data preprocessing | 5–7 | Count missing values, fill missing scores, and encode categories. |
 | Model training | 8–10 | Split training and test data, fit linear regression, and predict unseen scores. |
 | Model evaluation basics | 11–19 | Compare model and baseline errors, inspect the largest miss and signed bias, count predictions within tolerance, measure alert precision, pool accuracy across shifts, evaluate search results with reciprocal rank, and score rain probabilities with the binary Brier score. |
-| Data validation | 48–49 | Check whether evaluation data and results are trustworthy. |
+| Data validation | 48–50 | Check whether evaluation data and results are trustworthy. |
 
 Exercises 20–47 continue the model evaluation track. Choose a starting point below.
 
@@ -46,6 +46,7 @@ To check your understanding, change one input and predict the result before runn
 | --- | --- |
 | [48. Detect overlapping train and test rows](https://framecraft-python-lab.vercel.app/#exercise/47) | Find duplicate record IDs across training and test splits. |
 | [49. Detect group leakage](https://framecraft-python-lab.vercel.app/#exercise/48) | Check that records from the same patient stay in one split. |
+| [50. Validate a chronological split](https://framecraft-python-lab.vercel.app/#exercise/49) | Ensure that training days precede evaluation days. |
 
 ### Resume a filtered practice session
 
