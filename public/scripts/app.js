@@ -46,7 +46,7 @@ function save() {
   }
 }
 
-const ids=lessons.map((_,i)=>i),total=()=>Object.keys(s.done).length,next=()=>ids.find(i=>!s.done[i])??0,group=t=>ids.filter(i=>track(i)===t),dateKey=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-');
+const ids=lessons.map((_,i)=>i),total=()=>ids.filter(i=>s.done[i]).length,next=()=>ids.find(i=>!s.done[i])??0,group=t=>ids.filter(i=>track(i)===t),dateKey=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-');
 function streak(){let d=new Date(),n=0;if(!s.days[dateKey(d)])d.setDate(d.getDate()-1);while(s.days[dateKey(d)]){n++;d.setDate(d.getDate()-1)}return n}
 const tile=t=>'<span class="tile t'+t+'">'+ic(icons[t])+'</span>',badge=i=>'<span class="badge">'+level(i)+'</span>',link=(i,txt,cls='btn')=>'<a class="'+cls+'" href="#exercise/'+i+'">'+txt+'</a>';
 const mono=(n)=>String(n).padStart(2,'0');

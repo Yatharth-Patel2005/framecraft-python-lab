@@ -146,3 +146,14 @@ test('Escape resets all library filters unless text composition is active', () =
   app.run('library()');
   assert.equal(el['#list'].innerHTML, all);
 });
+
+test('progress counts only completed exercises still in the library', () => {
+  const done = { 0: true, 1: false, 99999: true, obsolete: true };
+  const app = openLibrary({ getItem: () => JSON.stringify({ done }) });
+  assert.equal(app.run('total()'), 1);
+  assert.equal(app.run('next()'), 1);
+  assert.deepEqual(app.search('', '', 'Completed').match(/#exercise\/\d+/g), ['#exercise/0']);
+  app.run('for (const id of ids) s.done[id] = true');
+  assert.equal(app.run('total()'), app.run('lessons.length'));
+  assert.match(app.run('summary()'), /<b>100%<\/b>/);
+});
