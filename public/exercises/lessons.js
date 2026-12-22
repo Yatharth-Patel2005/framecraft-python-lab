@@ -422,6 +422,17 @@ const lessons=[
   "Compute each list's missing proportion.|Subtract training from live.|A positive value indicates that more readings are missing in production.",
   "isclose(missing_drift([5,None,4,0],[None,None,3,0]), .25, abs_tol=1e-9) and isclose(missing_drift([None,None],[0,1]), -1, abs_tol=1e-9) and isclose(missing_drift([0,0],[1]), 0, abs_tol=1e-9) and missing_drift([], [None]) is None and missing_drift([0],[]) is None",
   "from math import isclose\n\ntrain = [5,None,4,0]\nlive = [None,None,3,0]"
+],
+[
+  "Audit unseen production categories",
+  "A categorical encoder fitted during training may encounter a new category when deployed. Measuring the affected rows helps decide how to handle unknown values.",
+  "Write unseen_rate(train, live). Return the fraction of live category values absent from training, counting repeated live values separately. Return None for an empty live list. If training is empty and live has values, all live categories are unseen.",
+  "Build a set of known categories from the training list.",
+  "Count each live entry whose category is absent from that set.",
+  "def unseen_rate(train, live):\n    if not live:\n        return None\n    known = set(train)\n    return sum(value not in known for value in live) / len(live)",
+  "Build a set of training categories.|Count every unknown occurrence in live data.|Divide by live row count.",
+  "isclose(unseen_rate(['A','B'],['C','B','C','A']), .5, abs_tol=1e-9) and isclose(unseen_rate(['A'],['A','A']), 0, abs_tol=1e-9) and unseen_rate([],['new']) == 1 and unseen_rate(['A'],[]) is None",
+  "from math import isclose\n\ntrain = ['A','B']\nlive = ['C','B','C','A']"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:i<47?3:4;
