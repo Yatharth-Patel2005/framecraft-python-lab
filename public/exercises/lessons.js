@@ -411,6 +411,17 @@ const lessons=[
   "Reject an empty split.|Find the latest training day and earliest test day.|Require the training period to end strictly before the test period begins.",
   "chronological([3,1,2],[7,4,5]) is True and chronological([2,6],[4,7]) is False and chronological([1,4],[4,5]) is False and chronological([], [4]) is False and chronological([1], []) is False",
   "train_days = [3,1,2]\ntest_days = [7,4,5]"
+],
+[
+  "Measure missing-data drift",
+  "A sensor that was usually present in training may be absent much more often in production. Compare missing-value proportions so differently sized datasets remain comparable.",
+  "Write missing_drift(train, live). Each list contains numbers or None for missing. Return the live missing proportion minus the training missing proportion. Return None if either list is empty.",
+  "Count values using value is None, because zero is a valid reading.",
+  "Divide each missing count by its own number of readings before subtracting.",
+  "def missing_drift(train, live):\n    if not train or not live:\n        return None\n    def rate(values):\n        return sum(v is None for v in values) / len(values)\n    return rate(live) - rate(train)",
+  "Compute each list's missing proportion.|Subtract training from live.|A positive value indicates that more readings are missing in production.",
+  "isclose(missing_drift([5,None,4,0],[None,None,3,0]), .25, abs_tol=1e-9) and isclose(missing_drift([None,None],[0,1]), -1, abs_tol=1e-9) and isclose(missing_drift([0,0],[1]), 0, abs_tol=1e-9) and missing_drift([], [None]) is None and missing_drift([0],[]) is None",
+  "from math import isclose\n\ntrain = [5,None,4,0]\nlive = [None,None,3,0]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:i<47?3:4;
