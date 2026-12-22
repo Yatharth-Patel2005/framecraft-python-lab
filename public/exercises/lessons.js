@@ -477,6 +477,17 @@ const lessons=[
   "Compute the mean fold score.|Measure each squared distance from that mean.|Divide their sum by the number of folds and take the square root.",
   "isclose(fold_spread([0.6,0.8]), .1, abs_tol=1e-9) and isclose(fold_spread([.7,.7,.7]), 0, abs_tol=1e-9) and isclose(fold_spread([.4,.6,.8]), (.08/3)**.5, abs_tol=1e-9) and fold_spread([.9]) == 0 and fold_spread([]) is None",
   "from math import isclose\n\nscores = [.6,.8]"
+],
+[
+  "Compare models on matched folds",
+  "Using the same validation folds for two models makes their score differences easier to interpret. A win count reveals whether a better mean comes from one unusual fold.",
+  "Write fold_results(baseline, candidate). Both lists contain accuracy scores for the same folds in the same order and have equal length. Return a tuple (wins, ties, losses) for the candidate using exact comparisons. Empty lists return (0,0,0).",
+  "Pair scores using zip.",
+  "Count cases where the candidate is greater, equal or smaller than the baseline.",
+  "def fold_results(baseline, candidate):\n    wins = ties = losses = 0\n    for old, new in zip(baseline, candidate):\n        if new > old:\n            wins += 1\n        elif new == old:\n            ties += 1\n        else:\n            losses += 1\n    return wins, ties, losses",
+  "Pair baseline and candidate scores for the same fold.|Count each higher, equal or lower candidate score exactly once.|Return the three counts in win, tie, loss order. The counts sum to the number of folds.",
+  "fold_results([.6,.8,.6],[.7,.8,.5]) == (1,1,1) and fold_results([.5,.5],[.6,.7]) == (2,0,0) and fold_results([.8,.9],[.1,.2]) == (0,0,2) and fold_results([.3],[.3]) == (0,1,0) and fold_results([],[]) == (0,0,0)",
+  "baseline = [.6,.8,.6]\ncandidate = [.7,.8,.5]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:i<47?3:4;
