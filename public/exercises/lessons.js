@@ -455,6 +455,17 @@ const lessons=[
   "Compute the positive fraction for each split.|Subtract the fractions.|Take the absolute value to measure the shift magnitude.",
   "isclose(positive_shift([1,1,0,0],[1,0,0,0]), .25, abs_tol=1e-9) and isclose(positive_shift([1,0],[0,0,1,1]), 0, abs_tol=1e-9) and positive_shift([1],[0]) == 1 and positive_shift([0],[1]) == 1 and positive_shift([], [1]) is None and positive_shift([0], []) is None",
   "from math import isclose\n\ntrain = [1,1,0,0]\ntest = [1,0,0,0]"
+],
+[
+  "Find incomplete validation predictions",
+  "Cross-validation should usually produce one out-of-fold prediction per sample. Missing or repeated IDs can make later performance metrics unreliable.",
+  "Write audit_folds(expected, folds). expected contains unique integer sample IDs. folds is a list of lists of sample IDs predicted in each validation fold. Return a tuple of three sorted lists: expected IDs never predicted, expected IDs predicted more than once, and unexpected IDs appearing in any fold.",
+  "Collect all predicted IDs and their occurrence counts.",
+  "Use set differences for missing and unexpected IDs, and the counts for duplicates.",
+  "def audit_folds(expected, folds):\n    from collections import Counter\n    counts = Counter(sample for fold in folds for sample in fold)\n    wanted = set(expected)\n    seen = set(counts)\n    return (sorted(wanted-seen), sorted(i for i in wanted if counts[i] > 1), sorted(seen-wanted))",
+  "Count occurrences across all folds.|Find expected IDs absent from the counts, then those occurring more than once.|Find IDs outside the expected set and sort each report.",
+  "audit_folds([1,2,3,4],[[1,2],[2,5]]) == ([3,4],[2],[5]) and audit_folds([1,2],[[1],[2]]) == ([],[],[]) and audit_folds([2,1],[]) == ([1,2],[],[]) and audit_folds([],[[9,9]]) == ([],[],[9]) and audit_folds([1],[[1,1]]) == ([],[1],[])",
+  "expected = [1,2,3,4]\nfolds = [[1,2],[2,5]]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:i<47?3:4;
