@@ -1,4 +1,4 @@
-const tracks=['Pandas fundamentals','Data preprocessing','Model training','Model evaluation'];
+const tracks=['Pandas fundamentals','Data preprocessing','Model training','Model evaluation','Data validation'];
 const data="import pandas as pd\n\ndf = pd.DataFrame({\n    'student': ['Asha', 'Dev', 'Ira', 'Jay', 'Mira', 'Ravi'],\n    'hours': [2, 4, 3, 6, 5, 7],\n    'score': [48, 65, None, 82, 76, 91],\n    'branch': ['IT', 'CS', 'IT', 'CS', 'IT', 'CS']\n})";
 const model="from sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import train_test_split\n\nX = [[1], [2], [3], [4], [5], [6], [7], [8]]\ny = [42, 50, 55, 63, 70, 74, 82, 90]\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.25, random_state=42\n)";
 const lessons=[
@@ -378,8 +378,19 @@ const lessons=[
   "The lists share book 2.|Together they contain three distinct titles, giving 1/3.",
   "isclose(jaccard([[1,2,2],[2,3]]), 1/3, abs_tol=1e-9) and isclose(jaccard([[3,1],[1,3]]), 1, abs_tol=1e-9) and isclose(jaccard([[],[4]]), 0, abs_tol=1e-9) and jaccard([[],[]]) is None",
   "from math import isclose\n\nrows = [[1,2,2],[2,3]]"
+],
+[
+  "Detect overlapping train and test rows",
+  "A held-out test score can be misleading when the same record also appeared during training.",
+  "Write overlapping_ids(train_ids, test_ids). Return a sorted list of distinct record IDs shared by both splits.",
+  "A set removes repeated record IDs.",
+  "Use the intersection of the two sets before sorting.",
+  "def overlapping_ids(train_ids, test_ids):\n    return sorted(set(train_ids) & set(test_ids))",
+  "Convert both lists to sets.|Find their intersection.|Sort the shared IDs to make the report reproducible.",
+  "overlapping_ids([4,1,4,2],[3,2,4,4]) == [2,4] and overlapping_ids([1,2],[3]) == [] and overlapping_ids([], [1]) == [] and overlapping_ids(['b','a'], ['a','b','a']) == ['a','b']",
+  "train_ids = [4,1,4,2]\ntest_ids = [3,2,4,4]"
 ]
 ];
-const track=i=>i<4?0:i<7?1:i<10?2:3;
+const track=i=>i<4?0:i<7?1:i<10?2:i<47?3:4;
 const level=i=>i<5?'Beginner':i<10?'Intermediate':'Advanced';
 const starter=i=>lessons[i][8] ?? (i<7?data:i===7?model.split('\nX_train,')[0]:model+(i>=9?'\nreg = LinearRegression().fit(X_train, y_train)':'')+(i>=9?'\nimport numpy as np':'')+(i>=10?'\npredictions = reg.predict(X_test)':''));
