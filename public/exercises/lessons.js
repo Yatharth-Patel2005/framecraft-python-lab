@@ -466,6 +466,17 @@ const lessons=[
   "Count occurrences across all folds.|Find expected IDs absent from the counts, then those occurring more than once.|Find IDs outside the expected set and sort each report.",
   "audit_folds([1,2,3,4],[[1,2],[2,5]]) == ([3,4],[2],[5]) and audit_folds([1,2],[[1],[2]]) == ([],[],[]) and audit_folds([2,1],[]) == ([1,2],[],[]) and audit_folds([],[[9,9]]) == ([],[],[9]) and audit_folds([1],[[1,1]]) == ([],[1],[])",
   "expected = [1,2,3,4]\nfolds = [[1,2],[2,5]]"
+],
+[
+  "Measure cross-validation score spread",
+  "Two models with the same average cross-validation score can have different consistency across folds. The population standard deviation measures the spread of the observed fold scores.",
+  "Write fold_spread(scores). Return the population standard deviation of the fold scores, dividing squared deviations by the number of scores. Return None for an empty list. One score has spread zero.",
+  "Find the arithmetic mean of the fold scores.",
+  "Average the squared distances from the mean and take the square root.",
+  "def fold_spread(scores):\n    if not scores:\n        return None\n    average = sum(scores) / len(scores)\n    return (sum((score-average)**2 for score in scores)/len(scores))**0.5",
+  "Compute the mean fold score.|Measure each squared distance from that mean.|Divide their sum by the number of folds and take the square root.",
+  "isclose(fold_spread([0.6,0.8]), .1, abs_tol=1e-9) and isclose(fold_spread([.7,.7,.7]), 0, abs_tol=1e-9) and isclose(fold_spread([.4,.6,.8]), (.08/3)**.5, abs_tol=1e-9) and fold_spread([.9]) == 0 and fold_spread([]) is None",
+  "from math import isclose\n\nscores = [.6,.8]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:i<47?3:4;
