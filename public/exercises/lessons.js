@@ -389,6 +389,17 @@ const lessons=[
   "Convert both lists to sets.|Find their intersection.|Sort the shared IDs to make the report reproducible.",
   "overlapping_ids([4,1,4,2],[3,2,4,4]) == [2,4] and overlapping_ids([1,2],[3]) == [] and overlapping_ids([], [1]) == [] and overlapping_ids(['b','a'], ['a','b','a']) == ['a','b']",
   "train_ids = [4,1,4,2]\ntest_ids = [3,2,4,4]"
+],
+[
+  "Detect group leakage",
+  "Different rows can represent the same person. A model evaluated on unseen patients must not learn from other visits by those patients.",
+  "Write leaked_groups(train, test). The inputs contain (record_id, patient_id) pairs. Return the sorted unique patient IDs found in both splits.",
+  "Use the second value in each pair, ignoring the record ID.",
+  "Compare sets of patient IDs rather than rows.",
+  "def leaked_groups(train, test):\n    train_people = {patient for _, patient in train}\n    test_people = {patient for _, patient in test}\n    return sorted(train_people & test_people)",
+  "Extract patient IDs from each split.|Intersect their sets.|Report patients with records on both sides, even when visit IDs differ.",
+  "leaked_groups([(1,'p1'),(2,'p2'),(3,'p1')], [(4,'p2'),(5,'p3')]) == ['p2'] and leaked_groups([(1,'p1')], [(1,'p2')]) == [] and leaked_groups([], [(9,'p1')]) == [] and leaked_groups([(1,'a'),(2,'b')], [(3,'b'),(4,'a')]) == ['a','b']",
+  "train = [(1,'p1'),(2,'p2'),(3,'p1')]\ntest = [(4,'p2'),(5,'p3')]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:i<47?3:4;
