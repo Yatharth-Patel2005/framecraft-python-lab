@@ -171,3 +171,16 @@ test('data validation exercises have their own topic without moving existing exe
   assert.doesNotMatch(app.run('tile(4)'), /undefined/);
   assert.ok(app.run('desc[4]'));
 });
+
+test('malformed exercise URLs return to the dashboard instead of opening an unrelated exercise', () => {
+  const page = openLibrary({ getItem: () => null });
+  // Keep the test focused on route selection, not the editor's DOM.
+  page.run('exercise = i => { app.innerHTML = "Exercise " + i; }');
+  for (const hash of ['#exercise/', '#exercise/0.0', '#exercise/1e0', '#exercise/0x1',
+                      '#exercise/1/extra', '#exercise', '#exercise/-1', '#exercise/99999']) {
+    page.run('location.hash = ' + JSON.stringify(hash) + '; render()');
+    assert.match(page.elements['#app'].innerHTML, /Practice dashboard/, hash);
+  }
+  page.run('location.hash = "#exercise/47"; render()');
+  assert.equal(page.elements['#app'].innerHTML, 'Exercise 47');
+});
