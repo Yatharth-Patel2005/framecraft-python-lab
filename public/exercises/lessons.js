@@ -444,6 +444,17 @@ const lessons=[
   "Collect distinct labels for each ID.|Repeated identical labels leave the set size unchanged.|Sort IDs with more than one distinct label.",
   "conflicting_ids([(3,0),(2,1),(3,1),(2,1),(1,0)]) == [3] and conflicting_ids([(2,0),(2,0)]) == [] and conflicting_ids([]) == [] and conflicting_ids([(4,'a'),(1,'z'),(4,'b'),(1,'x')]) == [1,4]",
   "rows = [(3,0),(2,1),(3,1),(2,1),(1,0)]"
+],
+[
+  "Measure a label balance shift",
+  "Even when train and test sets do not overlap, overall class proportions can change. Measuring positive-class share reveals a shift in the label distribution.",
+  "Write positive_shift(train, test) for nonempty lists of binary labels (0 or 1). Return the absolute difference between their positive proportions. Return None if either list is empty.",
+  "The fraction of ones in a binary list is sum(labels) / len(labels).",
+  "Take the absolute value of the difference so either direction of shift is measured.",
+  "def positive_shift(train, test):\n    if not train or not test:\n        return None\n    return abs(sum(train)/len(train) - sum(test)/len(test))",
+  "Compute the positive fraction for each split.|Subtract the fractions.|Take the absolute value to measure the shift magnitude.",
+  "isclose(positive_shift([1,1,0,0],[1,0,0,0]), .25, abs_tol=1e-9) and isclose(positive_shift([1,0],[0,0,1,1]), 0, abs_tol=1e-9) and positive_shift([1],[0]) == 1 and positive_shift([0],[1]) == 1 and positive_shift([], [1]) is None and positive_shift([0], []) is None",
+  "from math import isclose\n\ntrain = [1,1,0,0]\ntest = [1,0,0,0]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:i<47?3:4;
