@@ -184,3 +184,28 @@ test('malformed exercise URLs return to the dashboard instead of opening an unre
   page.run('location.hash = "#exercise/47"; render()');
   assert.equal(page.elements['#app'].innerHTML, 'Exercise 47');
 });
+
+test('invalid saved entries cannot expose solutions as hints or inflate progress', () => {
+  for (const count of [3, -1, 1.5, '1']) {
+    let writes = 0;
+    const app = openLibrary({
+      getItem: () => JSON.stringify({
+        hints: { 0: count, 1: 2 },
+        draft: { 0: 42, 1: 'result = df' },
+        done: { 0: 'false', 1: true },
+        weak: { 0: false },
+      }),
+      setItem() { writes++; }
+    });
+    assert.equal(app.run('s.hints[0]'), undefined);
+    assert.equal(app.run('s.hints[1]'), 2);
+    assert.equal(app.run('s.draft[0]'), undefined);
+    assert.equal(app.run('s.draft[1]'), 'result = df');
+    assert.equal(app.run('s.weak[0]'), false);
+    assert.equal(app.run('total()'), 1);
+    assert.equal(app.run('next()'), 0);
+    app.run('s.draft[0] = "new answer"; save()');
+    assert.equal(writes, 0);
+    assert.equal(app.notices.length, 1);
+  }
+});

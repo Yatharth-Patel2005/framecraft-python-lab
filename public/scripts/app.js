@@ -15,6 +15,13 @@ function useSessionOnly() {
   app.before(notice);
 }
 
+function validProgressEntry(field, value) {
+  if (field === 'draft') return typeof value === 'string';
+  // Only two hints precede the solution in each lesson.
+  if (field === 'hints') return Number.isInteger(value) && value >= 0 && value <= 2;
+  return typeof value === 'boolean';
+}
+
 function loadProgress() {
   const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
   const fields = ['done', 'draft', 'weak', 'days', 'hints', 'tried'];
@@ -26,8 +33,16 @@ function loadProgress() {
     if (!isRecord(saved)) throw new TypeError('Invalid progress data');
     for (const field of fields) {
       if (!(field in saved)) continue;
-      if (isRecord(saved[field])) progress[field] = saved[field];
-      else useSessionOnly();
+      if (!isRecord(saved[field])) {
+        useSessionOnly();
+        continue;
+      }
+      progress[field] = saved[field];
+      for (const [id, value] of Object.entries(progress[field])) {
+        if (validProgressEntry(field, value)) continue;
+        delete progress[field][id];
+        useSessionOnly();
+      }
     }
   } catch {
     // Preserve unreadable data rather than replacing it with an empty session.
