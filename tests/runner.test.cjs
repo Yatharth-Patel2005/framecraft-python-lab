@@ -139,3 +139,91 @@ test('an empty download prompts for an answer before checking it', () => {
   const prompt = script.indexOf('raise SystemExit("Add your answer');
   assert.ok(prompt >= 0 && prompt < script.indexOf('if not ('));
 });
+
+test('a normal wrong answer can be corrected in the same worker and clears the review flag', () => {
+  const { run, workers, timers, state, editor, page } = openExercise();
+  run.onclick();
+  workers[0].onmessage({ data: { ok: false, msg: 'Try again.' } });
+  assert.equal(state.done[0], undefined);
+  assert.equal(state.weak[0], true);
+  assert.deepEqual(Object.keys(state.days), []);
+  assert.equal(timers.size, 0);
+
+  editor.value = 'result = df';
+  editor.oninput();
+  run.onclick();
+  assert.equal(workers.length, 1);
+  assert.equal(workers[0].data.code, editor.value);
+  const dayBefore = vm.runInContext('dateKey(new Date())', page);
+  workers[0].onmessage({ data: { ok: true, msg: 'Correct!' } });
+  const dayAfter = vm.runInContext('dateKey(new Date())', page);
+  assert.equal(state.done[0], true);
+  assert.equal(state.weak[0], undefined);
+  assert.equal(state.draft[0], editor.value);
+  assert.ok(state.days[dayBefore] || state.days[dayAfter]);
+  assert.deepEqual(Object.values(state.days), [true]);
+  assert.equal(timers.size, 0);
+});
+
+test('worker package failures skip execution and later checks use fresh namespaces and output', async () => {
+  const responses = [];
+  const namespaces = [];
+  const executions = [];
+  const checks = [];
+  let loads = 0;
+  let imports = 0;
+  let print;
+  const runtime = {
+    async loadPackagesFromImports() {
+      if (++imports === 1) throw new Error('network unavailable');
+    },
+    setStdout({ batched }) { print = batched; },
+    runPython(code, options) {
+      if (code === 'dict()') {
+        const ns = { destroys: 0, destroy() { this.destroys++; } };
+        namespaces.push(ns);
+        return ns;
+      }
+      checks.push(options.globals);
+      return code === 'bool(True)';
+    },
+    async runPythonAsync(program, { globals }) {
+      executions.push(globals);
+      print(program.endsWith('raise') ? 'before error' : 'fresh output');
+      if (program.endsWith('raise')) throw new Error('bad input');
+    }
+  };
+  const context = vm.createContext({
+    importScripts() {},
+    loadPyodide: async () => { loads++; return runtime; },
+    postMessage(data) { responses.push(data); }
+  });
+  load('workers/worker.js', context);
+  const submit = (code, test = 'True') =>
+    context.onmessage({ data: { setup: 'import pandas', code, test } });
+
+  await submit('result = 1');
+  assert.equal(responses[0].error, true);
+  assert.match(responses[0].msg, /Python could not load/);
+  assert.equal(namespaces.length, 0);
+  assert.equal(executions.length, 0);
+
+  await submit('raise');
+  assert.equal(responses[1].ok, false);
+  assert.equal(responses[1].msg, 'before error\nError: bad input');
+  assert.equal(namespaces[0].destroys, 1);
+
+  await submit('result = 1', 'False');
+  assert.equal(responses[2].ok, false);
+  assert.match(responses[2].msg, /^fresh output\nThe result does not match/);
+  assert.equal(namespaces[1].destroys, 1);
+
+  await submit('result = 2');
+  assert.equal(responses[3].ok, true);
+  assert.match(responses[3].msg, /^fresh output\nCorrect!/);
+  assert.equal(namespaces[2].destroys, 1);
+  assert.equal(loads, 1);
+  assert.equal(new Set(namespaces).size, 3);
+  assert.deepEqual(executions, namespaces);
+  assert.deepEqual(checks, namespaces.slice(1));
+});
