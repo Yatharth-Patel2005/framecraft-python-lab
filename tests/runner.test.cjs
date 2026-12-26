@@ -85,6 +85,7 @@ test('the worker scans learner imports and bounds output without losing the verd
   const runtime = {
     async loadPackagesFromImports(code) { source = code; },
     setStdout({ batched }) { print = batched; },
+    setStderr() {},
     runPython(code) { return code === 'dict()' ? { destroy() {} } : true; },
     async runPythonAsync() { print('x'.repeat(30000)); }
   };
@@ -178,6 +179,7 @@ test('worker package failures skip execution and later checks use fresh namespac
       if (++imports === 1) throw new Error('network unavailable');
     },
     setStdout({ batched }) { print = batched; },
+    setStderr() {},
     runPython(code, options) {
       if (code === 'dict()') {
         const ns = { destroys: 0, destroy() { this.destroys++; } };
@@ -226,4 +228,47 @@ test('worker package failures skip execution and later checks use fresh namespac
   assert.equal(new Set(namespaces).size, 3);
   assert.deepEqual(executions, namespaces);
   assert.deepEqual(checks, namespaces.slice(1));
+});
+
+test('stdout and stderr share one bounded result and reset on each run', async () => {
+  let stdout, stderr, response;
+  const runtime = {
+    async loadPackagesFromImports() {},
+    setStdout({ batched }) { stdout = batched; },
+    setStderr({ batched }) { stderr = batched; },
+    runPython(code) { return code === 'dict()' ? { destroy() {} } : true; },
+    async runPythonAsync() {
+      stdout('starting');
+      stderr('diagnostic');
+      stdout('finished');
+    }
+  };
+  const context = vm.createContext({
+    importScripts() {}, loadPyodide: async () => runtime,
+    postMessage(data) { response = data; }
+  });
+  load('workers/worker.js', context);
+  const submit = () => context.onmessage({
+    data: { setup: '', code: 'import sys', test: 'True' }
+  });
+
+  await submit();
+  assert.equal(response.ok, true);
+  assert.equal(response.msg, 'starting\ndiagnostic\nfinished\nCorrect! Exercise completed.');
+
+  runtime.runPythonAsync = async () => {
+    stdout('x'.repeat(8000));
+    stderr('y'.repeat(8000));
+    stdout('discarded');
+    throw new Error('bad input');
+  };
+  await submit();
+  assert.equal(response.ok, false);
+  assert.equal(response.msg, 'x'.repeat(8000) + '\n' + 'y'.repeat(3999) +
+    '\n[Output truncated]\nError: bad input');
+
+  runtime.runPythonAsync = async () => { stderr('new diagnostic'); };
+  await submit();
+  assert.equal(response.ok, true);
+  assert.equal(response.msg, 'new diagnostic\nCorrect! Exercise completed.');
 });

@@ -35,6 +35,8 @@ onmessage = async ({ data: { setup, code, test } }) => {
     const output = captureOutput();
     try {
       runtime.setStdout({ batched: output.write });
+      // Warnings and diagnostics share the same capture limit as printed output.
+      runtime.setStderr({ batched: output.write });
       await runtime.runPythonAsync(program, { globals: ns });
       const ok = runtime.runPython('bool(' + test + ')', { globals: ns });
       const verdict = ok

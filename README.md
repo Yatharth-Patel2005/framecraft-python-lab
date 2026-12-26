@@ -77,7 +77,7 @@ Choose **Run & check** to start Python. The runner looks at imports in both the 
 
 If your code gets stuck, select **Stop**. Your draft stays in the editor, and stopping does not count as a wrong answer. Fix the loop and select **Run & check** again. The next run starts a fresh Python session. Leaving the exercise or reaching the two-minute time limit also stops the worker.
 
-For long runs, the results panel shows up to 12,000 characters of printed output followed by the verdict or error. If you see `[Output truncated]`, try printing just the first few rows or a summary.
+For long runs, the results panel shows up to 12,000 characters of combined standard output and standard error (including Python warnings), followed by the verdict or error. If you see `[Output truncated]`, try printing just the first few rows or a summary.
 
 ## Run locally
 
