@@ -12,7 +12,11 @@ const scripts = ['exercises/lessons.js', 'scripts/app.js'].map(file =>
 // Exercise the real scripts with just the DOM and storage methods the library uses.
 function openLibrary(storage) {
   const notices = [];
+  const focusCalls = [];
   const elements = {
+    '#app h1': {
+      focus(options) { focusCalls.push({ heading: this, options }); }
+    },
     '#app': { before: notice => notices.push(notice) },
     '#nav': {}, '#list': {}, '.filters': {},
     '#q': { value: '' }, '#topic': { value: '' }, '#status': { value: 'All exercises' }
@@ -28,6 +32,7 @@ function openLibrary(storage) {
   for (const script of scripts) script.runInContext(page);
   return {
     notices,
+    focusCalls,
     elements,
     run: code => vm.runInContext(code, page),
     search(query, topic = '', status = 'All exercises') {
@@ -208,4 +213,45 @@ test('invalid saved entries cannot expose solutions as hints or inflate progress
     assert.equal(writes, 0);
     assert.equal(app.notices.length, 1);
   }
+});
+
+test('route changes focus the new heading without stealing focus on initial load or filtering', () => {
+  const page = openLibrary({ getItem: () => null });
+  assert.equal(page.focusCalls.length, 0);
+  page.search('rain');
+  assert.equal(page.focusCalls.length, 0);
+
+  page.run('location.hash = "#progress"; window.onhashchange()');
+  assert.match(page.elements['#app'].innerHTML, /Your progress/);
+  assert.equal(page.focusCalls.length, 1);
+  assert.equal(page.focusCalls[0].heading, page.elements['#app h1']);
+  assert.equal(page.elements['#app h1'].tabIndex, -1);
+  assert.equal(page.focusCalls[0].options.preventScroll, true);
+
+  // A new render creates a different heading element.
+  const heading = { focus(options) { page.focusCalls.push({ heading: this, options }); } };
+  page.elements['#app h1'] = heading;
+  page.run('location.hash = "#library"; window.onhashchange()');
+  assert.equal(page.focusCalls.length, 2);
+  assert.equal(page.focusCalls[1].heading, heading);
+  assert.equal(heading.tabIndex, -1);
+  page.search('#19');
+  assert.equal(page.focusCalls.length, 2);
+});
+
+test('navigation identifies the current page or practice section to assistive technology', () => {
+  const page = openLibrary({ getItem: () => null });
+  const current = () => page.elements['#nav'].innerHTML.match(/aria-current="[^"]+" href="#[^"]+"/g);
+  assert.deepEqual(current(), ['aria-current="page" href="#library"']);
+
+  page.run('location.hash = "#progress"; render()');
+  assert.deepEqual(current(), ['aria-current="page" href="#progress"']);
+
+  page.run('exercise = i => { app.innerHTML = "Exercise " + i; }');
+  page.run('location.hash = "#exercise/47"; render()');
+  assert.deepEqual(current(), ['aria-current="location" href="#practice"']);
+
+  page.run('location.hash = "#exercise/invalid"; render()');
+  assert.deepEqual(current(), ['aria-current="page" href="#practice"']);
+  assert.match(page.elements['#app'].innerHTML, /Practice dashboard/);
 });
