@@ -488,6 +488,17 @@ const lessons=[
   "Pair baseline and candidate scores for the same fold.|Count each higher, equal or lower candidate score exactly once.|Return the three counts in win, tie, loss order. The counts sum to the number of folds.",
   "fold_results([.6,.8,.6],[.7,.8,.5]) == (1,1,1) and fold_results([.5,.5],[.6,.7]) == (2,0,0) and fold_results([.8,.9],[.1,.2]) == (0,0,2) and fold_results([.3],[.3]) == (0,1,0) and fold_results([],[]) == (0,0,0)",
   "baseline = [.6,.8,.6]\ncandidate = [.7,.8,.5]"
+],
+[
+  "Audit feature columns",
+  "A model may expect features in the same order used during training. A column audit can catch missing, unexpected, repeated, or reordered columns before prediction.",
+  "Write audit_columns(expected, actual). Both inputs are ordered lists of column-name strings, and expected has unique names. Return (missing, unexpected, repeated, exact_match). The first three values are sorted lists of unique names: expected names missing from actual, actual names not in expected, and actual names occurring more than once. The last value is True only when the lists match exactly, including order. Do not change either input.",
+  "Use set differences for missing and unexpected names. A set alone cannot detect order changes.",
+  "Count each actual name using Counter from collections. Compare the original lists directly for exact_match.",
+  "def audit_columns(expected, actual):\n    from collections import Counter\n    expected_names = set(expected)\n    counts = Counter(actual)\n    actual_names = set(counts)\n    missing = sorted(expected_names - actual_names)\n    unexpected = sorted(actual_names - expected_names)\n    repeated = sorted(name for name, count in counts.items() if count > 1)\n    return missing, unexpected, repeated, expected == actual",
+  "Compare the two sets of names. In the sample, attendance is missing and score is unexpected.|Count occurrences to find the repeated hours column.|Check list equality to detect any difference in order or length. In this sample, the lists do not match.",
+  "audit_columns(expected, actual) == (['attendance'], ['score'], ['hours'], False) and audit_columns(['b','a'], ['a','b']) == ([],[],[],False) and audit_columns(['a','b'], ['a','b']) == ([],[],[],True) and audit_columns(['z','b','a'], ['x','x','c','c','z']) == (['a','b'],['c','x'],['c','x'],False) and audit_columns(['b'], []) == (['b'],[],[],False) and audit_columns([], ['x']) == ([],['x'],[],False) and audit_columns([], []) == ([],[],[],True) and expected == ['hours','attendance','branch_cs'] and actual == ['branch_cs','hours','score','hours']",
+  "expected = ['hours','attendance','branch_cs']\nactual = ['branch_cs','hours','score','hours']"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:i<47?3:4;

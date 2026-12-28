@@ -255,3 +255,13 @@ test('navigation identifies the current page or practice section to assistive te
   assert.deepEqual(current(), ['aria-current="page" href="#practice"']);
   assert.match(page.elements['#app'].innerHTML, /Practice dashboard/);
 });
+
+test('the feature-column audit is available as exercise 58 in data validation', () => {
+  const app = openLibrary({ getItem: () => null });
+  assert.deepEqual(app.search('#58', '4').match(/#exercise\/\d+/g), ['#exercise/57']);
+  assert.match(app.search('feature column audit'), /Audit feature columns/);
+  assert.match(app.search('#58', '3'), /No matching exercises/);
+  assert.match(app.search('#57', '4'), /Compare models on matched folds/);
+  assert.match(app.run('starter(57)'), /expected = /);
+  assert.match(app.run('starter(57)'), /actual = /);
+});
