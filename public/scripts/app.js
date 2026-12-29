@@ -82,12 +82,14 @@ function library() {
     '<select id="topic" aria-label="Filter topic"><option value="">All topics</option>' +
     tracks.map((t, j) => '<option value="' + j + '">' + t + '</option>').join('') + '</select>' +
     '<select id="status" aria-label="Filter practice status"><option>All exercises</option><option>Completed</option><option>Unfinished</option><option>In progress</option><option>Needs review</option></select></div>' +
+    '<p class="sub" id="result-count" role="status" aria-atomic="true"></p>' +
     '<div class="card" id="list"></div>';
 
   const query = document.querySelector('#q');
   const topic = document.querySelector('#topic');
   const status = document.querySelector('#status');
   const list = document.querySelector('#list');
+  const count = document.querySelector('#result-count');
   query.value = libraryFilters.query;
   topic.value = libraryFilters.topic;
   status.value = libraryFilters.status;
@@ -111,6 +113,9 @@ function library() {
       });
     });
     list.innerHTML = matches.map(item).join('') || '<p class="pad">No matching exercises.</p>';
+    // Keep the live region outside the replaced list and avoid repeat announcements.
+    const message = 'Showing ' + matches.length + ' of ' + ids.length + ' exercises';
+    if (count.textContent !== message) count.textContent = message;
   }
 
   query.onkeydown = event => {

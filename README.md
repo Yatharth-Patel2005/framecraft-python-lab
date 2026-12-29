@@ -24,7 +24,7 @@ Each challenge includes starter data, two hints, an editor, and a step-by-step s
 
 In the exercise library, try searching for `rain Brier` to find **Score a rain forecast**. Each word can appear in the title, topic, concept, or task. Type `#19` to open the search results for exercise 19, or combine the number with a keyword such as `#19 rain`. The number matches the exercise shown in the editor and the downloaded filename.
 
-Use the status filter to pick up where you left off. You can combine it with a topic and search terms.
+Use the status filter to pick up where you left off. You can combine it with a topic and search terms. The result count shows how many exercises match all selected filters.
 
 - **In progress** shows unfinished exercises where you have written a draft. Blank drafts are excluded.
 - **Needs review** shows the exercises on your Weak topics list. A successful run clears the flag.

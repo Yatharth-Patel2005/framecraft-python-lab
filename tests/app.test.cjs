@@ -18,7 +18,7 @@ function openLibrary(storage) {
       focus(options) { focusCalls.push({ heading: this, options }); }
     },
     '#app': { before: notice => notices.push(notice) },
-    '#nav': {}, '#list': {}, '.filters': {},
+    '#nav': {}, '#list': {}, '#result-count': {}, '.filters': {},
     '#q': { value: '' }, '#topic': { value: '' }, '#status': { value: 'All exercises' }
   };
   const page = vm.createContext({
@@ -264,4 +264,37 @@ test('the feature-column audit is available as exercise 58 in data validation', 
   assert.match(app.search('#57', '4'), /Compare models on matched folds/);
   assert.match(app.run('starter(57)'), /expected = /);
   assert.match(app.run('starter(57)'), /actual = /);
+});
+
+test('library result count reports the matches for search, topic and completion filters', () => {
+  const app = openLibrary({ getItem: () => JSON.stringify({ done: { 0: true, 1: true } }) });
+  const el = app.elements;
+  const total = app.run('lessons.length');
+  assert.match(el['#app'].innerHTML, /id="result-count" role="status" aria-atomic="true"/);
+  assert.equal(el['#result-count'].textContent, `Showing ${total} of ${total} exercises`);
+
+  app.search('', '0', 'Completed');
+  assert.equal(el['#result-count'].textContent, `Showing 2 of ${total} exercises`);
+  app.search('#1', '0', 'Completed');
+  assert.equal(el['#result-count'].textContent, `Showing 1 of ${total} exercises`);
+  app.search('#1', '0', 'Unfinished');
+  assert.equal(el['#result-count'].textContent, `Showing 0 of ${total} exercises`);
+  assert.match(el['#list'].innerHTML, /No matching exercises/);
+  assert.equal(app.focusCalls.length, 0);
+});
+
+test('result count refreshes when returning with saved filters and clearing them', () => {
+  const app = openLibrary({ getItem: () => null });
+  const total = app.run('lessons.length');
+  const el = app.elements;
+  app.search('#1', '0', 'Unfinished');
+  assert.equal(el['#result-count'].textContent, `Showing 1 of ${total} exercises`);
+
+  app.run('s.done[0] = true');
+  el['#result-count'] = {};
+  app.run('library()');
+  assert.equal(el['#result-count'].textContent, `Showing 0 of ${total} exercises`);
+
+  el['#q'].onkeydown({ key: 'Escape', preventDefault() {} });
+  assert.equal(el['#result-count'].textContent, `Showing ${total} of ${total} exercises`);
 });
