@@ -272,3 +272,49 @@ test('stdout and stderr share one bounded result and reset on each run', async (
   assert.equal(response.ok, true);
   assert.equal(response.msg, 'new diagnostic\nCorrect! Exercise completed.');
 });
+
+test('blank code returns focus to the editor without unlocking the solution or starting Python', () => {
+  const { run, editor, reveal, workers, timers, state, output } = openExercise();
+  let focusCalls = 0;
+  editor.focus = () => { focusCalls++; };
+  editor.value = ' \n\t ';
+  editor.oninput();
+
+  run.onclick();
+
+  assert.equal(output.textContent, 'Write some Python code first.');
+  assert.equal(focusCalls, 1);
+  assert.equal(reveal.disabled, true);
+  assert.equal(workers.length, 0);
+  assert.equal(timers.size, 0);
+  assert.equal(state.tried[0], undefined);
+  assert.equal(state.done[0], undefined);
+  assert.equal(state.weak[0], undefined);
+  assert.equal(state.draft[0], editor.value);
+});
+
+test('a synchronous worker message failure cancels its timer and permits a clean retry', () => {
+  const { run, workers, timers, state, editor, output, page } = openExercise();
+  const postMessage = page.Worker.prototype.postMessage;
+  page.Worker.prototype.postMessage = () => { throw new Error('Unable to send'); };
+
+  run.onclick();
+
+  assert.match(output.textContent, /Python could not start/);
+  assert.equal(workers[0].terminated, true);
+  assert.equal(timers.size, 0);
+  assert.equal(state.done[0], undefined);
+  assert.equal(state.weak[0], undefined);
+  assert.equal(state.draft[0], editor.value);
+
+  page.Worker.prototype.postMessage = postMessage;
+  run.onclick();
+  assert.equal(workers.length, 2);
+  assert.equal(workers[1].data.code, editor.value);
+  assert.equal(timers.size, 1);
+  workers[1].onmessage({ data: { ok: true, msg: 'Correct!' } });
+
+  assert.equal(state.done[0], true);
+  assert.equal(state.weak[0], undefined);
+  assert.equal(timers.size, 0);
+});
