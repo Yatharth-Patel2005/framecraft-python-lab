@@ -81,7 +81,8 @@ function library() {
     '<div class="filters"><input id="q" type="search" aria-label="Search exercises" placeholder="Search by #number or keyword">' +
     '<select id="topic" aria-label="Filter topic"><option value="">All topics</option>' +
     tracks.map((t, j) => '<option value="' + j + '">' + t + '</option>').join('') + '</select>' +
-    '<select id="status" aria-label="Filter practice status"><option>All exercises</option><option>Completed</option><option>Unfinished</option><option>In progress</option><option>Needs review</option></select></div>' +
+    '<select id="status" aria-label="Filter practice status"><option>All exercises</option><option>Completed</option><option>Unfinished</option><option>In progress</option><option>Needs review</option></select>' +
+    '<button type="button" class="btn light" id="clear-filters">Clear filters</button></div>' +
     '<p class="sub" id="result-count" role="status" aria-atomic="true"></p>' +
     '<div class="card" id="list"></div>';
 
@@ -90,6 +91,7 @@ function library() {
   const status = document.querySelector('#status');
   const list = document.querySelector('#list');
   const count = document.querySelector('#result-count');
+  const clear = document.querySelector('#clear-filters');
   query.value = libraryFilters.query;
   topic.value = libraryFilters.topic;
   status.value = libraryFilters.status;
@@ -118,13 +120,18 @@ function library() {
     if (count.textContent !== message) count.textContent = message;
   }
 
-  query.onkeydown = event => {
-    if (event.key !== 'Escape' || event.isComposing) return;
-    event.preventDefault();
+  function resetFilters() {
     query.value = '';
     topic.value = '';
     status.value = 'All exercises';
     filter();
+  }
+
+  clear.onclick = resetFilters;
+  query.onkeydown = event => {
+    if (event.key !== 'Escape' || event.isComposing) return;
+    event.preventDefault();
+    resetFilters();
   };
   document.querySelector('.filters').oninput = filter;
   filter();

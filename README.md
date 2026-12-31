@@ -60,7 +60,7 @@ To check your understanding, change one input and predict the result before runn
 
 Choose **Unfinished**, select a topic, and open an exercise. When you return to **Exercise library**, your search, topic and status are still selected. The list updates as you practice, so an exercise you just completed disappears from **Unfinished**.
 
-To see every exercise again, click the search box and press **Esc**. Reloading the page also clears the filters. Your saved progress stays separate.
+To see every exercise again, select **Clear filters**. You can also press **Esc** while the search box is focused. Reloading the page also clears the filters. Your saved progress stays separate.
 
 ## Prerequisites
 

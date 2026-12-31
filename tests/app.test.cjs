@@ -18,7 +18,7 @@ function openLibrary(storage) {
       focus(options) { focusCalls.push({ heading: this, options }); }
     },
     '#app': { before: notice => notices.push(notice) },
-    '#nav': {}, '#list': {}, '#result-count': {}, '.filters': {},
+    '#nav': {}, '#list': {}, '#result-count': {}, '#clear-filters': {}, '.filters': {},
     '#q': { value: '' }, '#topic': { value: '' }, '#status': { value: 'All exercises' }
   };
   const page = vm.createContext({
@@ -297,4 +297,33 @@ test('result count refreshes when returning with saved filters and clearing them
 
   el['#q'].onkeydown({ key: 'Escape', preventDefault() {} });
   assert.equal(el['#result-count'].textContent, `Showing ${total} of ${total} exercises`);
+});
+
+test('the clear filters button restores all results without changing saved progress', () => {
+  let writes = 0;
+  const app = openLibrary({
+    getItem: () => JSON.stringify({ done: { 0: true }, draft: { 1: 'result = df.score' } }),
+    setItem() { writes++; }
+  });
+  const el = app.elements;
+  const all = el['#list'].innerHTML;
+  const total = app.run('lessons.length');
+  assert.match(el['#app'].innerHTML, /<button type="button" class="btn light" id="clear-filters">Clear filters<\/button>/);
+
+  app.search('#19', '0', 'Completed');
+  assert.equal(el['#result-count'].textContent, `Showing 0 of ${total} exercises`);
+  el['#clear-filters'].onclick();
+  assert.equal(el['#q'].value, '');
+  assert.equal(el['#topic'].value, '');
+  assert.equal(el['#status'].value, 'All exercises');
+  assert.equal(el['#list'].innerHTML, all);
+  assert.equal(el['#result-count'].textContent, `Showing ${total} of ${total} exercises`);
+  assert.equal(app.focusCalls.length, 0);
+
+  // Reset stays in effect on the next visit, and neither drafts nor completions change.
+  app.run('library()');
+  assert.equal(el['#list'].innerHTML, all);
+  assert.equal(app.run('s.done[0]'), true);
+  assert.equal(app.run('s.draft[1]'), 'result = df.score');
+  assert.equal(writes, 0);
 });
