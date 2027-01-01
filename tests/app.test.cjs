@@ -327,3 +327,13 @@ test('the clear filters button restores all results without changing saved progr
   assert.equal(app.run('s.draft[1]'), 'result = df.score');
   assert.equal(writes, 0);
 });
+
+test('the probability audit is available as exercise 59 without moving older exercises', () => {
+  const app = openLibrary({ getItem: () => null });
+  assert.deepEqual(app.search('#59', '4').match(/#exercise\/\d+/g), ['#exercise/58']);
+  assert.match(app.search('invalid prediction probabilities'), /Audit invalid prediction probabilities/);
+  assert.match(app.search('#59', '3'), /No matching exercises/);
+  assert.match(app.search('#58', '4'), /Audit feature columns/);
+  assert.match(app.run('starter(58)'), /float\('nan'\)/);
+  assert.match(app.run('starter(58)'), /float\('inf'\)/);
+});

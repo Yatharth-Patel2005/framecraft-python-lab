@@ -499,6 +499,17 @@ const lessons=[
   "Compare the two sets of names. In the sample, attendance is missing and score is unexpected.|Count occurrences to find the repeated hours column.|Check list equality to detect any difference in order or length. In this sample, the lists do not match.",
   "audit_columns(expected, actual) == (['attendance'], ['score'], ['hours'], False) and audit_columns(['b','a'], ['a','b']) == ([],[],[],False) and audit_columns(['a','b'], ['a','b']) == ([],[],[],True) and audit_columns(['z','b','a'], ['x','x','c','c','z']) == (['a','b'],['c','x'],['c','x'],False) and audit_columns(['b'], []) == (['b'],[],[],False) and audit_columns([], ['x']) == ([],['x'],[],False) and audit_columns([], []) == ([],[],[],True) and expected == ['hours','attendance','branch_cs'] and actual == ['branch_cs','hours','score','hours']",
   "expected = ['hours','attendance','branch_cs']\nactual = ['branch_cs','hours','score','hours']"
+],
+[
+  "Audit invalid prediction probabilities",
+  "A binary classifier should return a finite probability between zero and one. A corrupted prediction such as NaN, infinity, or an out-of-range score must be flagged before you calculate metrics like the Brier score.",
+  "Write invalid_probabilities(scores). Given a list of floats, return the zero-based indices of every non-finite or out-of-range value, in their original order. Zero and one are valid probabilities. Return an empty list if there are no invalid scores. Do not modify the input.",
+  "Use enumerate to pair each score with its zero-based position.",
+  "Use math.isfinite to detect NaN and infinity, then check whether each finite value lies in the closed interval from zero to one.",
+  "def invalid_probabilities(scores):\n    from math import isfinite\n    return [i for i, score in enumerate(scores)\n            if not isfinite(score) or not 0 <= score <= 1]",
+  "Enumerate the scores so invalid positions can be reported.|Reject NaN and either infinity before checking the numeric bounds.|The sample has invalid scores at positions 2, 4, 5, 6 and 7; the boundary values at positions 0 and 3 are valid.",
+  "invalid_probabilities(scores) == [2,4,5,6,7] and invalid_probabilities([0.0,0.5,1.0]) == [] and invalid_probabilities([1.00001,-0.00001,0.0]) == [0,1] and invalid_probabilities([float('nan'),float('inf'),-float('inf')]) == [0,1,2] and invalid_probabilities([]) == [] and invalid_probabilities(probe) == [1,3] and probe == [0.3,-0.2,0.8,1.2]",
+  "# Probabilities emitted by a binary classifier.\nscores = [0.0, 0.6, float('nan'), 1.0, -0.1, 1.1, float('inf'), -float('inf')]\nprobe = [0.3, -0.2, 0.8, 1.2]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:i<47?3:4;
