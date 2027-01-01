@@ -14,7 +14,10 @@ function openExercise() {
   const workers = [];
   const timers = new Set();
   const buttons = { reveal: { setAttribute(name, value) { this[name] = value; } }, hintBody: {}, hint: {}, download: {} };
+  const hintFocus = [];
   const elements = {
+    'revealed-hint-1': { focus() { hintFocus.push(1); } },
+    'revealed-hint-2': { focus() { hintFocus.push(2); } },
     app: {}, nav: {}, ...buttons, run: { innerHTML: 'Run' },
     editor: {}, solution: { hidden: true }, output: { insertAdjacentHTML() {} }
   };
@@ -35,7 +38,7 @@ function openExercise() {
   load('scripts/app.js', page);
   elements.editor.value = 'result = df.head(3)';
   elements.editor.oninput();
-  return { page, workers, timers, ...elements, state: vm.runInContext('s', page) };
+  return { page, workers, timers, hintFocus, ...elements, state: vm.runInContext('s', page) };
 }
 
 test('stop preserves the draft and ignores a late result during retry', () => {
@@ -400,4 +403,23 @@ test('the solution disclosure exposes its initial and toggled state to assistive
   assert.equal(solution.hidden, true);
   assert.equal(reveal['aria-expanded'], 'false');
   assert.equal(reveal.textContent, 'Reveal solution');
+});
+
+test('revealing either hint focuses the new hint without stealing focus on initial load', () => {
+  const { state, hint, hintBody, hintFocus } = openExercise();
+  assert.deepEqual(hintFocus, []);
+  assert.match(hintBody.innerHTML, /Show hint 1/);
+
+  hint.onclick();
+  assert.deepEqual(hintFocus, [1]);
+  assert.match(hintBody.innerHTML, /id="revealed-hint-1" tabindex="-1"/);
+  assert.match(hintBody.innerHTML, /Show hint 2/);
+  assert.equal(state.hints[0], 1);
+  assert.equal(state.weak[0], true);
+
+  hint.onclick();
+  assert.deepEqual(hintFocus, [1, 2]);
+  assert.match(hintBody.innerHTML, /id="revealed-hint-2" tabindex="-1"/);
+  assert.doesNotMatch(hintBody.innerHTML, /Show hint/);
+  assert.equal(state.hints[0], 2);
 });
