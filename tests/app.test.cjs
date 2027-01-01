@@ -375,3 +375,16 @@ test('constant feature detection is searchable as exercise 60 without moving ear
   assert.match(app.search('#59', '4'), /Audit invalid prediction probabilities/);
   assert.match(app.run('starter(59)'), /columns = /);
 });
+
+test('the dashboard displays the current local date after an overnight session', () => {
+  const app = openLibrary({ getItem: () => null });
+  app.run(`let clock = new Date(2027, 0, 1, 23, 59);
+    Date = class extends Date {
+      constructor(...args) { super(...(args.length ? args : [clock.getTime()])); }
+    };
+    dashboard()`);
+  assert.match(app.elements['#app'].innerHTML, /Jan 1, 2027/);
+  app.run('clock = new Date(2027, 0, 2, 0, 1); dashboard()');
+  assert.match(app.elements['#app'].innerHTML, /Jan 2, 2027/);
+  assert.doesNotMatch(app.elements['#app'].innerHTML, /Jan 1, 2027/);
+});
