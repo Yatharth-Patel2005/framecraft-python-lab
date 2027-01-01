@@ -13,10 +13,10 @@ function load(file, context) {
 function openExercise() {
   const workers = [];
   const timers = new Set();
-  const buttons = { reveal: {}, hintBody: {}, hint: {}, download: {} };
+  const buttons = { reveal: { setAttribute(name, value) { this[name] = value; } }, hintBody: {}, hint: {}, download: {} };
   const elements = {
     app: {}, nav: {}, ...buttons, run: { innerHTML: 'Run' },
-    editor: {}, output: { insertAdjacentHTML() {} }
+    editor: {}, solution: { hidden: true }, output: { insertAdjacentHTML() {} }
   };
   const page = vm.createContext({
     ...buttons,
@@ -376,4 +376,28 @@ test('an unreadable worker response immediately permits a retry without marking 
   assert.equal(state.done[0], true);
   assert.equal(timers.size, 0);
   assert.equal(editor.readOnly, false);
+});
+
+test('the solution disclosure exposes its initial and toggled state to assistive technology', () => {
+  const { app, reveal, solution, state, editor } = openExercise();
+  assert.match(app.innerHTML, /id="reveal" class="btn light" aria-controls="solution" aria-expanded="false"/);
+  assert.match(app.innerHTML, /id="solution" hidden/);
+  assert.equal(reveal.disabled, false);
+  editor.value = '  ';
+  editor.oninput();
+  assert.equal(reveal.disabled, true);
+  editor.value = 'result = df';
+  editor.oninput();
+  assert.equal(reveal.disabled, false);
+
+  reveal.onclick();
+  assert.equal(solution.hidden, false);
+  assert.equal(reveal['aria-expanded'], 'true');
+  assert.equal(reveal.textContent, 'Hide solution');
+  assert.equal(state.weak[0], true);
+
+  reveal.onclick();
+  assert.equal(solution.hidden, true);
+  assert.equal(reveal['aria-expanded'], 'false');
+  assert.equal(reveal.textContent, 'Reveal solution');
 });
