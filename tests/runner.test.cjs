@@ -353,3 +353,27 @@ test('the editor stays readable but cannot be edited while a code check is activ
   assert.equal(editor.readOnly, false);
   assert.equal(editor.value, original);
 });
+
+test('an unreadable worker response immediately permits a retry without marking the lesson wrong', () => {
+  const { run, workers, timers, editor, state, output } = openExercise();
+  run.onclick();
+  const broken = workers[0];
+  broken.onmessageerror();
+  assert.equal(output.textContent, 'Python returned an unreadable result. Run the check again.');
+  assert.equal(broken.terminated, true);
+  assert.equal(timers.size, 0);
+  assert.equal(editor.readOnly, false);
+  assert.equal(state.weak[0], undefined);
+  assert.equal(state.done[0], undefined);
+  assert.equal(state.draft[0], editor.value);
+
+  run.onclick();
+  assert.equal(workers.length, 2);
+  broken.onmessageerror();
+  assert.equal(timers.size, 1);
+  assert.equal(editor.readOnly, true);
+  workers[1].onmessage({ data: { ok: true, msg: 'Correct!' } });
+  assert.equal(state.done[0], true);
+  assert.equal(timers.size, 0);
+  assert.equal(editor.readOnly, false);
+});

@@ -199,6 +199,7 @@ function bindRunner(i, editor) {
     try {
       worker ??= new Worker('workers/worker.js');
       worker.onerror = () => fail(startupError);
+      worker.onmessageerror = () => fail('Python returned an unreadable result. Run the check again.');
       worker.onmessage = ({ data }) => {
         if (activeRun !== attempt) return;
         if (data.error) return fail(data.msg);
