@@ -521,6 +521,17 @@ const lessons=[
   "Inspect each named training feature separately.|Ignore empty columns and compare every observed value with the first value.|Sort the constant names so the report does not depend on dictionary order.",
   "constant_features(columns) == ['batch','flag','single'] and columns == {'temperature':[20,21,20], 'flag':[0,0,0], 'batch':[7,7,7], 'single':[4], 'empty':[]} and constant_features({'almost':[2,2,2.01],'same':[-2,-2]}) == ['same'] and constant_features({'z':[1],'a':[0,0],'empty':[]}) == ['a','z'] and constant_features({'variable':[1,0,1]}) == [] and constant_features({}) == [] and constant_features({'empty':[]}) == []",
   "# Columns from a small training-data sample.\ncolumns = {'temperature':[20,21,20], 'flag':[0,0,0], 'batch':[7,7,7], 'single':[4], 'empty':[]}"
+],
+[
+  "Validate multiclass probability rows",
+  "A mutually exclusive multiclass classifier returns one probability per class for each example. Every row should contain the expected number of probabilities, each between zero and one, and the probabilities should sum to one within floating-point tolerance.",
+  "Write invalid_probability_rows(rows, n_classes). Each row is a list of floats, and n_classes is a positive integer. Return zero-based indices of rows with the wrong length, any non-finite or out-of-range probability, or an absolute difference between their sum and one greater than 0.000001. Return indices in original order and do not modify the input.",
+  "Use enumerate and check the length of each row before inspecting values.",
+  "Use math.isfinite and bounds checks for the values. Compare the sum with one using math.isclose with rel_tol=0 and abs_tol=1e-6.",
+  "def invalid_probability_rows(rows, n_classes):\n    from math import isfinite, isclose\n    invalid = []\n    for i, row in enumerate(rows):\n        if (len(row) != n_classes\n                or any(not isfinite(p) or not 0 <= p <= 1 for p in row)\n                or not isclose(sum(row), 1.0, rel_tol=0, abs_tol=1e-6)):\n            invalid.append(i)\n    return invalid",
+  "First reject rows that have missing or extra class probabilities.|Reject any invalid number, even when another number makes the sum look correct.|Allow small rounding differences in valid sums, and return the positions of all rejected rows.",
+  "invalid_probability_rows(rows, 3) == [2,3,4,5] and invalid_probability_rows([[1.0],[0.9999995],[0.99999],[],[1,0]],1) == [2,3,4] and invalid_probability_rows([[0.2,0.8],[0,1],[1.1,-0.1],[float('inf'),0],[float('nan'),0]],2) == [2,3,4] and invalid_probability_rows([[0.333333,0.333333,0.333334],[0.5,0.5,0.0000005]],3) == [] and invalid_probability_rows([],3) == [] and invalid_probability_rows(probe,2) == [1] and probe == [[0.4,0.6],[0.2,0.2]]",
+  "# Each row contains probabilities for three mutually exclusive classes.\nrows = [[0.2,0.3,0.5],[0,0,1],[0.4,0.4,0.4],[0.4,0.6],[-0.1,0.6,0.5],[0.3,float('nan'),0.7]]\nprobe = [[0.4,0.6],[0.2,0.2]]"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:i<47?3:4;

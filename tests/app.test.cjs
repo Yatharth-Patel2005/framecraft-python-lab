@@ -388,3 +388,12 @@ test('the dashboard displays the current local date after an overnight session',
   assert.match(app.elements['#app'].innerHTML, /Jan 2, 2027/);
   assert.doesNotMatch(app.elements['#app'].innerHTML, /Jan 1, 2027/);
 });
+
+test('the multiclass probability validation challenge is available as exercise 61', () => {
+  const app = openLibrary({ getItem: () => null });
+  assert.deepEqual(app.search('#61', '4').match(/#exercise\/\d+/g), ['#exercise/60']);
+  assert.match(app.search('multiclass probability'), /Validate multiclass probability rows/);
+  assert.match(app.search('#61', '3'), /No matching exercises/);
+  assert.match(app.search('#60', '4'), /Find constant training features/);
+  assert.match(app.run('starter(60)'), /mutually exclusive classes/);
+});
