@@ -2,7 +2,7 @@
 
 [Practice in Framecraft](https://framecraft-python-lab.vercel.app/) · Open the exercise library and try model evaluation. Compare the largest individual error with the average error to see what a summary can hide.
 
-Practice data science with 59 short Python exercises. Start by inspecting a student dataset with pandas, then clean the data, train a regression model, and compare its predictions with a baseline. Later exercises cover alert precision, accuracy across shifts, and how far a reader must look for a useful library search result.
+Practice data science with 60 short Python exercises. Start by inspecting a student dataset with pandas, then clean the data, train a regression model, and compare its predictions with a baseline. Later exercises cover alert precision, accuracy across shifts, and how far a reader must look for a useful library search result.
 
 [![Framecraft Python practice](https://github.com/user-attachments/assets/8796afe0-bd44-41a9-b0be-be6f8c9c02a2)](https://framecraft-python-lab.vercel.app/)
 
@@ -16,7 +16,7 @@ Practice data science with 59 short Python exercises. Start by inspecting a stud
 | Data preprocessing | 5–7 | Count missing values, fill missing scores, and encode categories. |
 | Model training | 8–10 | Split training and test data, fit linear regression, and predict unseen scores. |
 | Model evaluation basics | 11–19 | Compare model and baseline errors, inspect the largest miss and signed bias, count predictions within tolerance, measure alert precision, pool accuracy across shifts, evaluate search results with reciprocal rank, and score rain probabilities with the binary Brier score. |
-| Data validation | 48–59 | Check whether evaluation data and results are trustworthy. |
+| Data validation | 48–60 | Check whether evaluation data and results are trustworthy. |
 
 Exercises 20–47 continue the model evaluation track. Choose a starting point below.
 
@@ -56,6 +56,7 @@ To check your understanding, change one input and predict the result before runn
 | [57. Compare models on matched folds](https://framecraft-python-lab.vercel.app/#exercise/56) | Count wins, ties, and losses on matched folds. |
 | [58. Audit feature columns](https://framecraft-python-lab.vercel.app/#exercise/57) | Detect missing, unexpected, repeated, and reordered feature columns before prediction. |
 | [59. Audit invalid prediction probabilities](https://framecraft-python-lab.vercel.app/#exercise/58) | Identify non-finite and out-of-range probabilities before scoring predictions. |
+| [60. Find constant training features](https://framecraft-python-lab.vercel.app/#exercise/59) | Flag nonempty features with no observed variation before training. |
 
 ### Resume a filtered practice session
 

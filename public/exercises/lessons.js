@@ -510,6 +510,17 @@ const lessons=[
   "Enumerate the scores so invalid positions can be reported.|Reject NaN and either infinity before checking the numeric bounds.|The sample has invalid scores at positions 2, 4, 5, 6 and 7; the boundary values at positions 0 and 3 are valid.",
   "invalid_probabilities(scores) == [2,4,5,6,7] and invalid_probabilities([0.0,0.5,1.0]) == [] and invalid_probabilities([1.00001,-0.00001,0.0]) == [0,1] and invalid_probabilities([float('nan'),float('inf'),-float('inf')]) == [0,1,2] and invalid_probabilities([]) == [] and invalid_probabilities(probe) == [1,3] and probe == [0.3,-0.2,0.8,1.2]",
   "# Probabilities emitted by a binary classifier.\nscores = [0.0, 0.6, float('nan'), 1.0, -0.1, 1.1, float('inf'), -float('inf')]\nprobe = [0.3, -0.2, 0.8, 1.2]"
+],
+[
+  "Find constant training features",
+  "A feature with zero variance in the training data has the same value for every observed row. It cannot distinguish those rows, so flag it for review before fitting a model or scaling features.",
+  "Write constant_features(columns). The input is a dictionary mapping feature names to lists of finite numbers. Return a sorted list of names whose nonempty values are all equal. A single observation counts as constant for this audit; empty lists have no observed variance and are excluded. Do not modify the input.",
+  "Loop over each feature name and its list of values using items().",
+  "For a nonempty column, compare every value with the first using all(), then sort the matching names.",
+  "def constant_features(columns):\n    return sorted(name for name, values in columns.items()\n                  if values and all(value == values[0] for value in values))",
+  "Inspect each named training feature separately.|Ignore empty columns and compare every observed value with the first value.|Sort the constant names so the report does not depend on dictionary order.",
+  "constant_features(columns) == ['batch','flag','single'] and columns == {'temperature':[20,21,20], 'flag':[0,0,0], 'batch':[7,7,7], 'single':[4], 'empty':[]} and constant_features({'almost':[2,2,2.01],'same':[-2,-2]}) == ['same'] and constant_features({'z':[1],'a':[0,0],'empty':[]}) == ['a','z'] and constant_features({'variable':[1,0,1]}) == [] and constant_features({}) == [] and constant_features({'empty':[]}) == []",
+  "# Columns from a small training-data sample.\ncolumns = {'temperature':[20,21,20], 'flag':[0,0,0], 'batch':[7,7,7], 'single':[4], 'empty':[]}"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:i<47?3:4;

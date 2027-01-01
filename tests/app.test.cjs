@@ -366,3 +366,12 @@ test('exercise links describe completion, saved drafts and review status in text
   app.run('s.done[1] = true; progress()');
   assert.match(app.elements['#app'].innerHTML, /Completed<\/span>/);
 });
+
+test('constant feature detection is searchable as exercise 60 without moving earlier exercises', () => {
+  const app = openLibrary({ getItem: () => null });
+  assert.deepEqual(app.search('#60', '4').match(/#exercise\/\d+/g), ['#exercise/59']);
+  assert.match(app.search('zero variance training'), /Find constant training features/);
+  assert.match(app.search('#60', '3'), /No matching exercises/);
+  assert.match(app.search('#59', '4'), /Audit invalid prediction probabilities/);
+  assert.match(app.run('starter(59)'), /columns = /);
+});
