@@ -354,3 +354,15 @@ test('the dashboard and library agree on whether a saved draft can be resumed', 
   app.run('for (const id of ids) s.done[id] = true; dashboard()');
   assert.match(app.elements['#app'].innerHTML, /Revisit exercise/);
 });
+
+test('exercise links describe completion, saved drafts and review status in text', () => {
+  const app = openLibrary({ getItem: () => JSON.stringify({
+    done: { 0: true }, draft: { 1: 'result = df', 2: '  ' }, weak: { 0: true, 2: true }
+  }) });
+  assert.match(app.search('#1'), /Completed · Needs review<\/span>/);
+  assert.match(app.search('#2'), /In progress<\/span>/);
+  assert.match(app.search('#3'), /Unfinished · Needs review<\/span>/);
+  assert.match(app.search('#4'), /Unfinished<\/span>/);
+  app.run('s.done[1] = true; progress()');
+  assert.match(app.elements['#app'].innerHTML, /Completed<\/span>/);
+});
