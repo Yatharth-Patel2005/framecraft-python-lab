@@ -337,3 +337,20 @@ test('the probability audit is available as exercise 59 without moving older exe
   assert.match(app.run('starter(58)'), /float\('nan'\)/);
   assert.match(app.run('starter(58)'), /float\('inf'\)/);
 });
+
+test('the dashboard and library agree on whether a saved draft can be resumed', () => {
+  const app = openLibrary({ getItem: () => JSON.stringify({ done: { 0: true }, draft: { 1: ' \n\t ' } }) });
+  app.run('dashboard()');
+  assert.match(app.elements['#app'].innerHTML, /Start exercise/);
+  assert.doesNotMatch(app.elements['#app'].innerHTML, /Resume exercise/);
+  app.run('library()');
+  assert.match(app.search('#2', '', 'In progress'), /No matching exercises/);
+
+  app.run('s.draft[1] = "result = df"; dashboard()');
+  assert.match(app.elements['#app'].innerHTML, /Resume exercise/);
+  app.run('library()');
+  assert.match(app.search('#2', '', 'In progress'), /#exercise\/1"/);
+
+  app.run('for (const id of ids) s.done[id] = true; dashboard()');
+  assert.match(app.elements['#app'].innerHTML, /Revisit exercise/);
+});
