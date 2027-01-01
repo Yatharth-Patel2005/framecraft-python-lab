@@ -318,3 +318,38 @@ test('a synchronous worker message failure cancels its timer and permits a clean
   assert.equal(state.weak[0], undefined);
   assert.equal(timers.size, 0);
 });
+
+test('the editor stays readable but cannot be edited while a code check is active', () => {
+  const { run, editor, workers, timers, output } = openExercise();
+  const original = editor.value;
+
+  run.onclick();
+  assert.equal(editor.readOnly, true);
+  assert.equal(workers[0].data.code, original);
+  run.onclick();
+  assert.equal(editor.readOnly, false);
+  assert.equal(editor.value, original);
+
+  run.onclick();
+  assert.equal(editor.readOnly, true);
+  workers[1].onmessage({ data: { ok: false, msg: 'Try again.' } });
+  assert.equal(editor.readOnly, false);
+  assert.equal(output.textContent, 'Try again.');
+
+  run.onclick();
+  assert.equal(editor.readOnly, true);
+  workers[1].onmessage({ data: { ok: true, msg: 'Correct!' } });
+  assert.equal(editor.readOnly, false);
+
+  run.onclick();
+  assert.equal(editor.readOnly, true);
+  const [timeout] = timers;
+  timeout();
+  assert.equal(editor.readOnly, false);
+
+  run.onclick();
+  assert.equal(editor.readOnly, true);
+  workers[2].onerror();
+  assert.equal(editor.readOnly, false);
+  assert.equal(editor.value, original);
+});

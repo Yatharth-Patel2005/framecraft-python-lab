@@ -166,6 +166,7 @@ function bindRunner(i, editor) {
       activeRun = null;
     }
     button.innerHTML = label;
+    editor.readOnly = false;
     output.textContent = message;
   }
 
@@ -184,7 +185,9 @@ function bindRunner(i, editor) {
     save();
     document.querySelector('#reveal').disabled = false;
     button.textContent = 'Stop';
-    output.textContent = 'Starting Python and loading packages…';
+    // The result must refer to the code currently shown in the editor.
+    editor.readOnly = true;
+    output.textContent = 'Starting Python and loading packages… Stop to edit your code.';
 
     // Ignore callbacks queued before a stop, a retry, or a change of exercise.
     const attempt = {};
