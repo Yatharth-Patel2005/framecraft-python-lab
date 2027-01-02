@@ -61,7 +61,6 @@ test('partial progress survives a save and reload', () => {
   assert.equal(reopened.run('s.done[0]'), true);
   assert.equal(reopened.notices.length, 0);
 });
-
 test('blocked or malformed storage stays untouched during practice', () => {
   for (const getItem of [() => { throw new Error('blocked'); }, () => '{', () => 'null', () => '{"draft":[]}']) {
     let writes = 0;
@@ -397,3 +396,13 @@ test('the multiclass probability validation challenge is available as exercise 6
   assert.match(app.search('#60', '4'), /Find constant training features/);
   assert.match(app.run('starter(60)'), /mutually exclusive classes/);
 });
+
+test('the duplicate record ID challenge is searchable as exercise 62', () => {
+  const app = openLibrary({ getItem: () => null });
+  assert.deepEqual(app.search('#62', '4').match(/#exercise\/\d+/g), ['#exercise/61']);
+  assert.match(app.search('duplicate record IDs'), /Find duplicate record IDs/);
+  assert.match(app.search('#62', '3'), /No matching exercises/);
+  assert.match(app.search('#61', '4'), /Validate multiclass probability rows/);
+  assert.match(app.run('starter(61)'), /record_ids = /);
+});
+

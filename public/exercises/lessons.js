@@ -532,6 +532,17 @@ const lessons=[
   "First reject rows that have missing or extra class probabilities.|Reject any invalid number, even when another number makes the sum look correct.|Allow small rounding differences in valid sums, and return the positions of all rejected rows.",
   "invalid_probability_rows(rows, 3) == [2,3,4,5] and invalid_probability_rows([[1.0],[0.9999995],[0.99999],[],[1,0]],1) == [2,3,4] and invalid_probability_rows([[0.2,0.8],[0,1],[1.1,-0.1],[float('inf'),0],[float('nan'),0]],2) == [2,3,4] and invalid_probability_rows([[0.333333,0.333333,0.333334],[0.5,0.5,0.0000005]],3) == [] and invalid_probability_rows([],3) == [] and invalid_probability_rows(probe,2) == [1] and probe == [[0.4,0.6],[0.2,0.2]]",
   "# Each row contains probabilities for three mutually exclusive classes.\nrows = [[0.2,0.3,0.5],[0,0,1],[0.4,0.4,0.4],[0.4,0.6],[-0.1,0.6,0.5],[0.3,float('nan'),0.7]]\nprobe = [[0.4,0.6],[0.2,0.2]]"
+],
+[
+  "Find duplicate record IDs",
+  "A validation split should identify each record once. Duplicate IDs can inflate scores or make a test set overlap with itself, so report them before comparing model results.",
+  "Write duplicate_ids(record_ids). Return a sorted list of every ID that occurs at least twice. Keep each duplicate only once, preserve the input unchanged, and return an empty list when all IDs are unique.",
+  "Count each ID while you scan the list, or compare the length of the list with a set.",
+  "Use a set for IDs already seen and another set for duplicates, then sort the duplicates before returning them.",
+  "def duplicate_ids(record_ids):\n    seen = set()\n    duplicates = set()\n    for record_id in record_ids:\n        if record_id in seen:\n            duplicates.add(record_id)\n        seen.add(record_id)\n    return sorted(duplicates)",
+  "Scan IDs in their original order and remember which ones you have seen.|Add a repeated ID to a separate set so it appears only once in the report.|Sort the final set and leave the caller's list untouched.",
+  "duplicate_ids(record_ids) == ['m2','m4'] and record_ids == ['m4','m2','m4','m1','m2','m3'] and duplicate_ids([]) == [] and duplicate_ids(['x','x','x']) == ['x'] and duplicate_ids([3,1,3,2,1]) == [1,3] and duplicate_ids(['a','b','c']) == []",
+  "record_ids = ['m4','m2','m4','m1','m2','m3']"
 ]
 ];
 const track=i=>i<4?0:i<7?1:i<10?2:i<47?3:4;
